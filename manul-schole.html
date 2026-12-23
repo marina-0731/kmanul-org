@@ -927,6 +927,38 @@
 .trial-send .trial-line { background: #06C755; color: #fff; box-shadow: 0 4px 16px rgba(6,199,85,0.3); }
 .trial-send .trial-mail { background: transparent; color: var(--green-dark); border: 1.5px solid var(--green); }
 .trial-note { font-size: 12px; color: var(--text-muted); line-height: 1.8; text-align: center; }
+/* 最初の言葉 */
+.hero-headline { font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.5; color: var(--green-dark); margin-bottom: 12px; }
+.hero-citizen { font-size: 16px; font-weight: 700; line-height: 1.8; color: var(--text); margin-bottom: 16px; }
+
+.trial-form { scroll-margin-top: 80px; }
+/* 申し込みの流れ */
+.trial-steps { list-style: none; counter-reset: st; max-width: 640px; margin: 32px auto 0; padding: 0; display: grid; gap: 8px; }
+.trial-steps li { counter-increment: st; display: flex; gap: 16px; align-items: flex-start; border: 1.5px solid var(--green-light); border-radius: 16px; padding: 16px; background: var(--white); }
+.trial-steps li::before { content: counter(st); flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--white); font-weight: 700; display: grid; place-items: center; }
+.trial-steps b { font-size: 16px; color: var(--text); }
+.trial-steps p { font-size: 14px; line-height: 1.8; color: var(--text-mid, #4A5568); margin-top: 4px; }
+
+/* よくある質問 */
+.trial-faq { max-width: 640px; margin: 32px auto 0; }
+.trial-faq h3 { font-size: 16px; text-align: center; color: var(--text); margin-bottom: 8px; }
+.trial-faq details { border-bottom: 1px solid rgba(0,0,0,0.1); }
+.trial-faq summary { cursor: pointer; padding: 16px 32px 16px 8px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--text); list-style: none; position: relative; }
+.trial-faq summary::-webkit-details-marker { display: none; }
+.trial-faq summary::after { content: '＋'; position: absolute; right: 8px; top: 16px; color: var(--green); }
+.trial-faq details[open] summary::after { content: '−'; }
+.trial-faq details p { font-size: 14px; line-height: 1.9; color: var(--text-mid, #4A5568); padding: 0 8px 16px; }
+
+/* 画面の下にいつも出すボタン（スマホ・タブレット） */
+.sticky-cta { display: none; }
+@media (max-width: 900px) {
+  .sticky-cta { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); box-shadow: 0 -2px 12px rgba(0,0,0,0.1); transition: transform 0.2s, visibility 0.2s; }
+  .sticky-cta.hide { transform: translateY(110%); visibility: hidden; }
+  .sticky-cta a { flex: 1; min-height: 48px; display: grid; place-items: center; text-align: center; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .sticky-visit { background: var(--green); color: #fff; }
+  .sticky-line { background: var(--white); color: var(--green-dark); border: 1.5px solid var(--green); }
+  body { padding-bottom: 72px; }
+}
 </style>
 </head>
 <body class="theme-schole">
@@ -969,9 +1001,8 @@
       <div class="hero-logo">
         <img src="assets/logo-manul-schole.png" alt="まぬるすこれ">
       </div>
-      <p class="hero-catch" style="font-size:clamp(14px,2vw,18px);color:var(--text-muted);margin-bottom:16px;" data-i18n="te7a58887" data-ja="教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。" data-en="No textbooks. No tests. No fixed schedule.<br>Children decide what to learn and how to spend their day.">
-        教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。
-      </p>
+      <h1 class="hero-headline" data-i18n="tshimin001" data-ja="公立、私立、<br>そして市民立。" data-en="Public. Private.<br>And citizen-run.">公立、私立、<br>そして市民立。</h1>
+      <p class="hero-citizen" data-i18n="tshimin002" data-ja="知多半島の市民がつくる、<br>だれもが選べる小中高一貫の学校です。" data-en="A K–12 school created by the citizens of the Chita Peninsula,<br>open for every child to choose.">知多半島の市民がつくる、<br>だれもが選べる小中高一貫の学校です。</p>
       <p class="hero-catch" data-i18n="t07c0725f" data-ja="自分で考え、動き、つくる毎日の中で、<br>自立して生きていく力を育みます。" data-en="Through thinking, acting, and creating every day,<br>children grow the strength to live independently.">
         自分で考え、動き、つくる毎日の中で、<br>自立して生きていく力を育みます。
       </p>
@@ -1292,6 +1323,22 @@
     <h2 class="section-title reveal" style="text-align:center;" data-ja="見学・体験の申し込み" data-en="Book a Visit or Trial Day">見学・体験の申し込み</h2>
     <p class="section-lead reveal" style="text-align:center;margin:0 auto;font-size:14px;" data-ja="入力して「LINEで送る」を押し、公式アカウント「kimyo-na-manul奇妙なマヌル」に送ってください。日程はLINEでご相談しながら決めます。" data-en="Fill this in, tap “Send via LINE”, and send it to our official account “kimyo-na-manul”. We’ll settle the date with you on LINE.">入力して「LINEで送る」を押し、公式アカウント「kimyo-na-manul奇妙なマヌル」に送ってください。日程はLINEでご相談しながら決めます。</p>
 
+    <ol class="trial-steps reveal">
+      <li><div><b data-ja="LINEで日程を決める" data-en="Set a date on LINE">LINEで日程を決める</b><p data-ja="下のフォームから送ると、LINEで日にちをご相談します。" data-en="Send the form below and we’ll settle the date with you on LINE.">下のフォームから送ると、LINEで日にちをご相談します。</p></div></li>
+      <li><div><b data-ja="見学・体験に来る" data-en="Come and see">見学・体験に来る</b><p data-ja="見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。" data-en="A visit takes about 2 hours; a trial day runs 10:00–15:00. Both are free.">見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。</p></div></li>
+      <li><div><b data-ja="親子で考える" data-en="Think it over together">親子で考える</b><p data-ja="入学するかどうかは、そのあとゆっくり決めてください。" data-en="Take your time deciding about enrollment afterwards.">入学するかどうかは、そのあとゆっくり決めてください。</p></div></li>
+    </ol>
+
+    <div class="trial-faq reveal">
+      <h3 data-ja="申し込みの前に、よくある質問" data-en="Common questions before you book">申し込みの前に、よくある質問</h3>
+      <details><summary><span data-ja="費用はいくらかかりますか？" data-en="How much does it cost?">費用はいくらかかりますか？</span></summary><p data-ja="入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。" data-en="There is no enrollment fee or tuition. The facility fee is ¥6,000 a month, lunch is ¥300 per meal, and insurance is ¥800 a year. Outings are charged at cost.">入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。</p></details>
+      <details><summary><span data-ja="どうして無料なのですか？" data-en="Why is it free?">どうして無料なのですか？</span></summary><p data-ja="地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。" data-en="Because local volunteers and donations support us. We want every child to be able to choose this school, whatever their family’s income.">地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。</p></details>
+      <details><summary><span data-ja="勉強はどうしていますか？" data-en="What about studying?">勉強はどうしていますか？</span></summary><p data-i18n="te7a58887" data-ja="教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。" data-en="No textbooks. No tests. No fixed schedule.<br>Children decide what to learn and how to spend their day.">教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。</p><p data-ja="昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。" data-en="They also learn through daily life, such as working out the money when shopping for lunch.">昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。</p></details>
+      <details><summary><span data-ja="地元の小・中学校の籍はどうなりますか？" data-en="What happens to our local school enrollment?">地元の小・中学校の籍はどうなりますか？</span></summary><p data-ja="小・中学校の籍は、地元の学校に置いたまま通います。" data-en="Elementary and junior high students stay enrolled at their local school while attending here.">小・中学校の籍は、地元の学校に置いたまま通います。</p></details>
+      <details><summary><span data-ja="見学のときの持ち物は？" data-en="What should we bring?">見学のときの持ち物は？</span></summary><p data-ja="日程を決めるときに、LINEでお伝えします。" data-en="We’ll let you know on LINE when we set the date.">日程を決めるときに、LINEでお伝えします。</p></details>
+      <details><summary><span data-ja="見学したら、入学しないといけませんか？" data-en="Do we have to enroll if we visit?">見学したら、入学しないといけませんか？</span></summary><p data-ja="いいえ。見学だけでも大丈夫です。" data-en="No. You are welcome to just visit.">いいえ。見学だけでも大丈夫です。</p></details>
+    </div>
+
     <form class="trial-form reveal" id="trial-form" novalidate>
       <div class="trial-field">
         <span class="trial-label" data-ja="申し込みの種類" data-en="Type">申し込みの種類</span>
@@ -1307,8 +1354,22 @@
       </div>
 
       <div class="trial-field">
-        <label class="trial-label" for="tr-child"><span data-ja="お子さんのお名前" data-en="Child’s name">お子さんのお名前</span><span class="trial-req" data-ja="必須" data-en="Required">必須</span></label>
-        <input class="trial-input" id="tr-child" name="child" required>
+        <label class="trial-label" for="tr-grade"><span data-ja="お子さんの学年" data-en="Child’s grade">お子さんの学年</span><span class="trial-req" data-ja="必須" data-en="Required">必須</span></label>
+        <select class="trial-select" id="tr-grade" name="grade" required>
+            <option value="" data-ja="選んでください" data-en="Please choose">選んでください</option>
+            <option value="小学校入学前" data-ja="小学校入学前" data-en="Before elementary school">小学校入学前</option>
+            <option value="小学1年生" data-ja="小学1年生" data-en="Elementary, grade 1">小学1年生</option>
+            <option value="小学2年生" data-ja="小学2年生" data-en="Elementary, grade 2">小学2年生</option>
+            <option value="小学3年生" data-ja="小学3年生" data-en="Elementary, grade 3">小学3年生</option>
+            <option value="小学4年生" data-ja="小学4年生" data-en="Elementary, grade 4">小学4年生</option>
+            <option value="小学5年生" data-ja="小学5年生" data-en="Elementary, grade 5">小学5年生</option>
+            <option value="小学6年生" data-ja="小学6年生" data-en="Elementary, grade 6">小学6年生</option>
+            <option value="中学1年生" data-ja="中学1年生" data-en="Junior high, year 1">中学1年生</option>
+            <option value="中学2年生" data-ja="中学2年生" data-en="Junior high, year 2">中学2年生</option>
+            <option value="中学3年生" data-ja="中学3年生" data-en="Junior high, year 3">中学3年生</option>
+            <option value="高校生の年代" data-ja="高校生の年代" data-en="High school age">高校生の年代</option>
+            <option value="18歳以上" data-ja="18歳以上" data-en="18 or older">18歳以上</option>
+        </select>
       </div>
 
       <div class="trial-field">
@@ -1320,11 +1381,6 @@
           <label class="trial-hint" for="tr-date2"><span data-ja="第2希望（任意）" data-en="2nd choice (optional)">第2希望（任意）</span>
             <input class="trial-input" type="date" id="tr-date2" name="date2"></label>
         </div>
-      </div>
-
-      <div class="trial-field">
-        <label class="trial-label" for="tr-tel" data-ja="電話番号（任意）" data-en="Phone (optional)">電話番号（任意）</label>
-        <input class="trial-input" type="tel" id="tr-tel" name="tel" autocomplete="tel" inputmode="tel">
       </div>
 
       <div class="trial-field">
@@ -1454,6 +1510,44 @@ const observer = new IntersectionObserver(entries => {
 reveals.forEach(el => observer.observe(el));
 
 </script>
+<!-- スマホの画面の下にいつも出す申し込みボタン -->
+<div class="sticky-cta" id="sticky-cta">
+  <a class="sticky-visit" href="#trial-form" data-ja="見学を申し込む" data-en="Book a visit">見学を申し込む</a>
+  <a class="sticky-line" href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-ja="LINEで聞く" data-en="Ask on LINE">LINEで聞く</a>
+</div>
+<script>
+// 申し込み欄と連絡先が見えている間は、入力のじゃまになるので隠す
+(function () {
+  var bar = document.getElementById('sticky-cta');
+  if (!('IntersectionObserver' in window)) return;
+  var seen = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+    bar.classList.toggle('hide', !!(seen['trial-form'] || seen.contact));
+  });
+  ['trial-form', 'contact'].forEach(function (id) { io.observe(document.getElementById(id)); });
+})();
+</script>
+<script>
+// 移動中にInstagramの欄や文字が読み込まれると、着く位置がずれる。止まったあとに合わせ直す（本人が触ったらやめる）
+(function () {
+  document.querySelectorAll('a[href="#trial-form"], a[href="#trial"], a[href="#contact"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var target = document.querySelector(link.getAttribute('href'));
+      var last = null, n = 0, timer = setInterval(function () {
+        var top = target.getBoundingClientRect().top;
+        var want = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        if (last !== null && Math.abs(top - last) < 1 && Math.abs(top - want) > 4) target.scrollIntoView();
+        last = top;
+        if (++n >= 20) stop();
+      }, 250);
+      var evs = ['touchstart', 'wheel', 'keydown', 'mousedown', 'focusin'];
+      function stop() { clearInterval(timer); evs.forEach(function (e) { window.removeEventListener(e, stop); }); }
+      setTimeout(function () { evs.forEach(function (e) { window.addEventListener(e, stop, { passive: true }); }); }, 0);
+    });
+  });
+})();
+</script>
 <script async src="//www.instagram.com/embed.js"></script>
 <script src="assets/main.js?v=2"></script>
 <script src="assets/line-form.js?v=3"></script>
@@ -1482,7 +1576,7 @@ reveals.forEach(el => observer.observe(el));
   function check() {
     var bad = [], msg = [];
     form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
-    ['parent', 'child', 'date1'].forEach(function (n) {
+    ['parent', 'grade', 'date1'].forEach(function (n) {
       if (!val(n)) bad.push(form.elements[n]);
     });
     if (bad.length) msg.push('必須の項目を入力してください。');
@@ -1502,11 +1596,10 @@ reveals.forEach(el => observer.observe(el));
       '【まぬるすこれ 見学・体験の申し込み】',
       '種類：' + form.elements.kind.value,
       '保護者のお名前：' + val('parent'),
-      'お子さんのお名前：' + val('child'),
+      'お子さんの学年：' + val('grade'),
       '第1希望日：' + fmtDate(val('date1')),
       '第2希望日：' + (fmtDate(val('date2')) || 'なし')
     ];
-    if (val('tel')) lines.push('電話番号：' + val('tel'));
     if (val('how')) lines.push('知ったきっかけ：' + val('how'));
     if (val('note')) lines.push('', '気になること：', val('note'));
     lines.push('', '（ホームページのフォームから送信）');
