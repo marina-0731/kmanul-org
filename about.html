@@ -16,145 +16,8 @@
 <meta property="og:locale" content="ja_JP">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="assets/style.css?v=32">
-<style>
-.page-hero {
-  background: var(--cream);
-  padding: 120px 0 64px;
-  text-align: center;
-}
-.page-hero h1 {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-.page-hero .sub {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 15px;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
-/* message */
-.message-section { background: var(--misora-bg); }
-.message-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: start;
-}
-.message-title {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.6;
-  margin-bottom: 28px;
-}
-.message-body p {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 2.2;
-  margin-bottom: 20px;
-}
-/* 最後の呼びかけだけ、地の文から一段立たせる */
-.message-body .message-close {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--sky-dark);
-  line-height: 1.9;
-  margin-top: 32px;
-}
-.message-sig {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--navy);
-  margin-top: 24px;
-}
-
-/* history */
-.history-section { background: var(--white); }
-.history-list {
-  max-width: 720px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.history-item {
-  display: flex;
-  gap: 28px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--stone);
-  align-items: flex-start;
-}
-.history-item:last-child { border-bottom: none; }
-.history-date {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--sky);
-  width: 120px;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-.history-content p {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.9;
-}
-
-/* org table */
-.org-section { background: var(--stone); }
-.org-table {
-  width: 100%;
-  border-collapse: collapse;
-  max-width: 800px;
-  margin: 0 auto;
-}
-.org-table th,
-.org-table td {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 14px;
-  padding: 20px 24px;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.9;
-}
-.org-table th {
-  color: var(--navy);
-  font-weight: 700;
-  width: 180px;
-  background: rgba(91,142,196,0.06);
-}
-.org-table td {
-  color: var(--text-muted);
-}
-
-@media (max-width: 900px) {
-  .message-grid { grid-template-columns: 1fr; gap: 32px; }
-  .history-item { flex-direction: column; gap: 8px; }
-  .history-date { width: auto; }
-  .org-table th { width: 120px; font-size: 13px; padding: 14px 16px; }
-  .org-table td { font-size: 13px; padding: 14px 16px; }
-}
-@media (max-width: 600px) {
-  .org-table th, .org-table td { display: block; width: 100%; }
-  .org-table th { border-bottom: none; padding-bottom: 4px; }
-}
-
-/* phone-frame: force mobile layout */
-.message-grid { grid-template-columns: 1fr; gap: 32px; }
-.history-item { flex-direction: column; gap: 8px; }
-.history-date { width: auto; }
-.org-table th { width: 120px; font-size: 13px; padding: 14px 16px; }
-.org-table td { font-size: 13px; padding: 14px 16px; }
-.org-table th, .org-table td { display: block; width: 100%; }
-.org-table th { border-bottom: none; padding-bottom: 4px; }
-</style>
+<link rel="stylesheet" href="assets/white.css?v=1">
+<link rel="stylesheet" href="assets/sub.css?v=1">
 </head>
 <body class="theme-npo">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -163,220 +26,116 @@
 <nav>
   <div class="nav-logo">
     <a href="index.html">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
     </a>
   </div>
   <ul class="nav-links">
-    <li><a href="index.html">ホーム</a></li>
-    <li><a href="about.html" class="active">団体概要</a></li>
-    <li><a href="manul-schole.html">まぬるすこれ</a></li>
-    <li><a href="activities.html">活動内容</a></li>
-    <li><a href="sns.html">SNS・メディア</a></li>
-    <li><a href="events.html" class="nav-event">イベント</a></li>
-    <li><a href="contact.html" class="nav-cta">お問い合わせ</a></li>
+    <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+    <li><a href="about.html" class="active" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
+    <li><a href="manul-schole.html" data-i18n="t5020ef73" data-ja="まぬるすこれ" data-en="Manul Schole">まぬるすこれ</a></li>
+    <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+    <li><a href="sns.html" data-i18n="t2a6d6de8" data-ja="SNS・メディア" data-en="Media">SNS・メディア</a></li>
+    <li><a href="events.html" class="nav-event" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
   </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">JA</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
   <div class="nav-hamburger">
     <span></span><span></span><span></span>
   </div>
 </nav>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow eyebrow-green" style="justify-content:center;">About Us</div>
-    <h1>団体概要</h1>
-    <span class="sub">About kimyo-na-manul</span>
-  </div>
+<!-- HERO -->
+<section class="hero page">
+  <h1 class="tate" data-i18n="wfae8626e" data-ja="「奇妙」であること、<br>それが個性の始まり。" data-en="Being &quot;strange&quot;<br>is where individuality begins.">「奇妙」であること、<br>それが個性の始まり。</h1>
+  <img class="cat" src="images/manul/v-content.jpg" alt="目をとじるマヌルネコ">
+  <div class="ground"></div>
+  <p class="name"><b data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</b></p>
 </section>
 
-<!-- 代表メッセージ -->
-<section class="message-section">
-  <div class="container">
-    <div class="eyebrow eyebrow-sky reveal">Message</div>
-    <h2 class="section-title reveal">代表メッセージ</h2>
-    <span class="section-title-en reveal">From Our Representative</span>
-    <div class="message-grid">
-      <div class="reveal">
-        <h3 class="message-title">「奇妙」であること、<br>それが個性の始まり。</h3>
-        <div class="message-body">
-          <p>
-            不登校・発達障害・引きこもり・貧困・昼夜逆転・シングルペアレント・
-            ジェンダーマイノリティ——わたしたちは、こうした多様な背景を持つ
-            当事者の若者が主体となって活動しています。
-          </p>
-          <p>
-            この社会に生きづらさを抱えるわたしたちにとって、
-            真に必要なのは一方的な「支援」”だけ”ではありません。
-          </p>
-          <p>
-            他者に信頼され、応援され、自ら挑戦し、成長する機会もまた、必要です。
-          </p>
-          <p>
-            たとえ失敗して心が折れてしまった時でも、
-            そっと手を握ってくれる仲間の存在を求めています。
-          </p>
-          <p>
-            対等で、横に並んで、バカな話をして笑い合いたい。ひとりぼっちは寂しいから。
-          </p>
-          <p>
-            kimyo-na-manul 奇妙なマヌルの「奇妙な」という言葉。
-            これは本来、とても趣があって、優れている異なりのことを指します。
-          </p>
-          <p>
-            人間はみんな奇妙。みんな違う。皆んな変な人。
-          </p>
-          <p>
-            だからこの世界は面白い。
-            人間になつかない、目つきの悪いマヌルネコがいないと、
-            奇妙なあなたがいないとつまらない。
-          </p>
-          <p class="message-close">
-            さあ、今日何をする？<br>
-            おもしろい方へ、流れていきましょう。
-          </p>
-        </div>
-        <p class="message-sig">
-          土屋 真理奈（安土）<br>
-          <span style="font-size:.82rem;color:var(--text-muted);font-weight:400;">
-            特定非営利活動法人 kimyo-na-manul 奇妙なマヌル 代表理事
-          </span>
-        </p>
-      </div>
-      <div class="reveal" style="text-align:center;">
-        <img src="assets/team-marina.png" alt="土屋真理奈（安土）" style="width:100%;max-width:360px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
-      </div>
+<section class="msg">
+  <div class="in">
+    <h2 data-i18n="w7ad3357f" data-ja="ひとりぼっちは、<br>寂しいから。" data-en="Because being alone<br>is lonely.">ひとりぼっちは、<br>寂しいから。</h2>
+    <div>
+<p data-i18n="w36061d68" data-ja="不登校・発達障害・引きこもり・貧困・昼夜逆転・シングルペアレント・ジェンダーマイノリティ。わたしたちは、こうした多様な背景を持つ当事者の若者が主体となって活動しています。" data-en="School refusal, developmental disabilities, social withdrawal, poverty, reversed days and nights, single parenthood, gender minorities. We are young people who have lived these things ourselves, and we lead our own work.">不登校・発達障害・引きこもり・貧困・昼夜逆転・シングルペアレント・ジェンダーマイノリティ。わたしたちは、こうした多様な背景を持つ当事者の若者が主体となって活動しています。</p>
+<p data-i18n="w9c302e05" data-ja="この社会に生きづらさを抱えるわたしたちにとって、真に必要なのは一方的な「支援」だけではありません。他者に信頼され、応援され、自ら挑戦し、成長する機会もまた、必要です。" data-en="For those of us who find this society hard to live in, one-way &quot;support&quot; is not all we truly need. We also need to be trusted, to be cheered on, to take on challenges ourselves, and to grow.">この社会に生きづらさを抱えるわたしたちにとって、真に必要なのは一方的な「支援」だけではありません。他者に信頼され、応援され、自ら挑戦し、成長する機会もまた、必要です。</p>
+<p data-i18n="w46dfa942" data-ja="たとえ失敗して心が折れてしまった時でも、そっと手を握ってくれる仲間の存在を求めています。" data-en="Even when we fail and our hearts break, we want friends who will quietly hold our hand.">たとえ失敗して心が折れてしまった時でも、そっと手を握ってくれる仲間の存在を求めています。</p>
+<p data-i18n="we50846db" data-ja="対等で、横に並んで、バカな話をして笑い合いたい。" data-en="We want to stand side by side as equals, talk nonsense, and laugh together.">対等で、横に並んで、バカな話をして笑い合いたい。</p>
     </div>
   </div>
 </section>
 
-<!-- あゆみ -->
-<section class="history-section">
-  <div class="container">
-    <div class="eyebrow eyebrow-sky reveal" style="justify-content:center;">History</div>
-    <h2 class="section-title reveal" style="text-align:center;">あゆみ</h2>
-    <span class="section-title-en reveal" style="text-align:center;display:block;">Our Journey</span>
-    <div class="history-list">
-      <div class="history-item reveal">
-        <span class="history-date">2024年4月</span>
-        <div class="history-content">
-          <p>任意団体 kimyo-na-manul 設立（4月23日）。</p>
-        </div>
-      </div>
-      <div class="history-item reveal">
-        <span class="history-date">2024〜2025年</span>
-        <div class="history-content">
-          <p>地域イベント・オンライン交流会を重ねながら仲間を集める。</p>
-        </div>
-      </div>
-      <div class="history-item reveal">
-        <span class="history-date">2026年1月</span>
-        <div class="history-content">
-          <p>特定非営利活動法人設立総会（1月23日）。</p>
-        </div>
-      </div>
-      <div class="history-item reveal">
-        <span class="history-date">2026年2月</span>
-        <div class="history-content">
-          <p>クラウドファンディング「まぬるすこれ校舎をつくりたい！」開始。目標200万円に対して支援総額300万円超を達成（NEXTゴール達成）。</p>
-        </div>
-      </div>
-      <div class="history-item reveal">
-        <span class="history-date">2026年4月</span>
-        <div class="history-content">
-          <p>NPO法人登記完了（4月6日）。翌4月7日、大府市中央町にてまぬるすこれ開校式＆入学式を開催。小中高一貫、週5日で本格開始。</p>
-        </div>
-      </div>
-      <div class="history-item reveal">
-        <span class="history-date">2026年6月</span>
-        <div class="history-content">
-          <p>武豊のイベントにて理事2名が登壇（6月14日）。人材育成・派遣事業を本格始動。</p>
-        </div>
-      </div>
+<section class="odd"><div class="spectrum top" role="presentation"></div>
+  <div class="in">
+    <h2 data-i18n="w74a0bef9" data-ja="人間は、<br>みんな奇妙。" data-en="Humans are<br>all strange.">人間は、<br>みんな奇妙。</h2>
+    <div>
+<p data-i18n="wbd97d1e3" data-ja="「奇妙な」という言葉は本来、とても趣があって、優れている異なりのことを指します。" data-en="The Japanese word &quot;kimyo&quot; (strange) originally meant a difference full of charm and excellence.">「奇妙な」という言葉は本来、とても趣があって、優れている異なりのことを指します。</p>
+<p data-i18n="wd8788509" data-ja="みんな違う。みんな変な人。だからこの世界は面白い。人間になつかない、目つきの悪いマヌルネコがいないと、奇妙なあなたがいないと、つまらない。" data-en="Everyone is different. Everyone is odd. That is why this world is fun. Without the scowling manul cat that never warms to people, without strange you, it would be boring.">みんな違う。みんな変な人。だからこの世界は面白い。人間になつかない、目つきの悪いマヌルネコがいないと、奇妙なあなたがいないと、つまらない。</p>
+<p data-i18n="wea20cf5d" data-ja="さあ、今日何をする？<br>おもしろい方へ、流れていきましょう。" data-en="So, what shall we do today?<br>Let's drift toward whatever is fun.">さあ、今日何をする？<br>おもしろい方へ、流れていきましょう。</p>
     </div>
   </div>
 </section>
 
-<!-- 法人概要 -->
-<section class="org-section">
-  <div class="container">
-    <div class="eyebrow eyebrow-sky reveal" style="justify-content:center;">Organization</div>
-    <h2 class="section-title reveal" style="text-align:center;">法人概要</h2>
-    <span class="section-title-en reveal" style="text-align:center;display:block;">Corporate Information</span>
-    <table class="org-table reveal">
-      <tr>
-        <th>法人名</th>
-        <td>特定非営利活動法人 kimyo-na-manul（奇妙なマヌル）</td>
-      </tr>
-      <tr>
-        <th>設立</th>
-        <td>任意団体設立：2024年4月23日<br>
-            NPO法人設立総会：2026年1月23日<br>
-            NPO法人登記：2026年4月6日</td>
-      </tr>
-      <tr>
-        <th>定款の目的</th>
-        <td>市民に対して、成長の機会や貢献感を得られる交流の場（居場所）の提供等に関する事業を、市民・企業・行政・各種団体などと共に行い、社会的孤立といった市民に係る問題の改善を図り、ひとりひとりが活躍できる社会の実現に寄与すること</td>
-      </tr>
-      <tr>
-        <th>特定非営利活動の種類</th>
-        <td>社会教育の推進／まちづくりの推進／子どもの健全育成／職業能力の開発・雇用機会の拡充支援／人権の擁護・平和の推進</td>
-      </tr>
-      <tr>
-        <th>役員</th>
-        <td>代表理事：土屋真理奈</td>
-      </tr>
-      <tr>
-        <th>主たる事務所</th>
-        <td>愛知県大府市（詳細は定款記載）</td>
-      </tr>
-      <tr>
-        <th>活動拠点</th>
-        <td>〒474-0073 愛知県大府市中央町６丁目25番地 セントロ大府201号</td>
-      </tr>
-      <tr>
-        <th>会計年度</th>
-        <td>毎年4月1日〜翌年3月31日</td>
-      </tr>
-    </table>
+<section class="portrait plain">
+  <div class="im"><img src="images/marina-portrait.jpg" alt="あぐらをかいて笑う代表理事・土屋真理奈"></div>
+  <div class="who"><h3 data-i18n="wacb931dc" data-ja="土屋 真理奈（安土）" data-en="Marina Tsuchiya (Azuchi)">土屋 真理奈（安土）</h3><p data-i18n="w27373332" data-ja="NPO法人 kimyo-na-manul 代表理事" data-en="Representative Director, NPO kimyo-na-manul">NPO法人 kimyo-na-manul 代表理事</p></div>
+</section>
+
+<section class="">
+  <div class="in">
+    <h2 data-i18n="w26704263" data-ja="あゆみ" data-en="Our path so far">あゆみ</h2>
+    <div>
+<dl class="rows"><div><dt data-i18n="wfb109d16" data-ja="2024年4月" data-en="April 2024">2024年4月</dt><dd data-i18n="w1d0277c9" data-ja="任意団体 kimyo-na-manul を設立（4月23日）。" data-en="Founded kimyo-na-manul as a voluntary group (April 23).">任意団体 kimyo-na-manul を設立（4月23日）。</dd></div><div><dt data-i18n="w6a479cf7" data-ja="2024〜2025年" data-en="2024–2025">2024〜2025年</dt><dd data-i18n="w7157f645" data-ja="地域イベントとオンライン交流会を重ね、仲間を集める。" data-en="Gathered friends through local events and online meetups.">地域イベントとオンライン交流会を重ね、仲間を集める。</dd></div><div><dt data-i18n="wafb408a5" data-ja="2026年1月" data-en="January 2026">2026年1月</dt><dd data-i18n="w5f455fc2" data-ja="NPO法人の設立総会（1月23日）。" data-en="Founding general meeting of the NPO (January 23).">NPO法人の設立総会（1月23日）。</dd></div><div><dt data-i18n="w5ff111a3" data-ja="2026年2月" data-en="February 2026">2026年2月</dt><dd data-i18n="w0f64a4e7" data-ja="クラウドファンディング「まぬるすこれ校舎をつくりたい！」を開始。目標200万円に対し、300万円を超える支援が集まる。" data-en="Launched the crowdfunding campaign &quot;We want to build the Manul Schole schoolhouse!&quot; It raised over ¥3 million against a goal of ¥2 million.">クラウドファンディング「まぬるすこれ校舎をつくりたい！」を開始。目標200万円に対し、300万円を超える支援が集まる。</dd></div><div><dt data-i18n="wb4a0b293" data-ja="2026年4月" data-en="April 2026">2026年4月</dt><dd data-i18n="w7e40f455" data-ja="NPO法人の登記が完了（4月6日）。翌7日、大府市中央町でまぬるすこれが開校。" data-en="NPO registration completed (April 6). The next day, April 7, Manul Schole opened in Chuo-cho, Obu City.">NPO法人の登記が完了（4月6日）。翌7日、大府市中央町でまぬるすこれが開校。</dd></div></dl>
+    </div>
   </div>
 </section>
 
-<!-- CTA -->
-<div class="on-dark" style="background:var(--green);padding:48px 0;text-align:center;">
-  <div class="container">
-    <h2 class="reveal" style="font-family:'BIZ UDPGothic','Hiragino Sans','Yu Gothic',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--white);margin-bottom:16px;">一緒に、子どもの未来をつくりませんか？</h2>
-    <p class="reveal" style="font-family:'BIZ UDPGothic','Hiragino Sans','Yu Gothic',sans-serif;font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:36px;line-height:2;">入学相談・見学・寄付・ボランティアなど、関わり方はさまざまです。</p>
-    <div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-      <a href="contact.html" class="btn-sky">お問い合わせ</a>
-      <a href="https://congrant.com/project/kimyo-na-manul/21284" target="_blank" rel="noopener" class="btn-outline-white">クラウドファンディング</a>
+<section class="">
+  <div class="in">
+    <h2 data-i18n="wc0d5c3a9" data-ja="法人概要" data-en="Organization details">法人概要</h2>
+    <div>
+<dl class="rows"><div><dt data-i18n="wfb793ffb" data-ja="法人名" data-en="Name">法人名</dt><dd data-i18n="w76585d46" data-ja="特定非営利活動法人 kimyo-na-manul（奇妙なマヌル）" data-en="Specified Nonprofit Corporation kimyo-na-manul">特定非営利活動法人 kimyo-na-manul（奇妙なマヌル）</dd></div><div><dt data-i18n="wff8d85d4" data-ja="設立" data-en="Founded">設立</dt><dd data-i18n="w582c4a0b" data-ja="任意団体設立　2024年4月23日<br>NPO法人設立総会　2026年1月23日<br>NPO法人登記　2026年4月6日" data-en="Voluntary group founded: April 23, 2024<br>NPO founding meeting: January 23, 2026<br>NPO registered: April 6, 2026">任意団体設立　2024年4月23日<br>NPO法人設立総会　2026年1月23日<br>NPO法人登記　2026年4月6日</dd></div><div><dt data-i18n="w77e3f66d" data-ja="定款の目的" data-en="Purpose (articles of incorporation)">定款の目的</dt><dd data-i18n="w0564ea5d" data-ja="市民に対して、成長の機会や貢献感を得られる交流の場（居場所）の提供等に関する事業を、市民・企業・行政・各種団体などと共に行い、社会的孤立といった市民に係る問題の改善を図り、ひとりひとりが活躍できる社会の実現に寄与すること" data-en="To work with citizens, companies, government and other groups to provide places where people can meet, grow and feel they contribute; to ease problems such as social isolation; and to help realize a society where every person can play an active part.">市民に対して、成長の機会や貢献感を得られる交流の場（居場所）の提供等に関する事業を、市民・企業・行政・各種団体などと共に行い、社会的孤立といった市民に係る問題の改善を図り、ひとりひとりが活躍できる社会の実現に寄与すること</dd></div><div><dt data-i18n="w096e3799" data-ja="特定非営利活動の種類" data-en="Fields of activity">特定非営利活動の種類</dt><dd data-i18n="w989a7130" data-ja="社会教育の推進<br>まちづくりの推進<br>子どもの健全育成<br>職業能力の開発・雇用機会の拡充支援<br>人権の擁護・平和の推進" data-en="Social education<br>Community development<br>Sound upbringing of children<br>Job skills and employment opportunities<br>Human rights and peace">社会教育の推進<br>まちづくりの推進<br>子どもの健全育成<br>職業能力の開発・雇用機会の拡充支援<br>人権の擁護・平和の推進</dd></div><div><dt data-i18n="w19c8fc3e" data-ja="役員" data-en="Officers">役員</dt><dd data-i18n="w45af9875" data-ja="代表理事　土屋真理奈" data-en="Representative Director: 土屋真理奈 (Marina Tsuchiya)">代表理事　土屋真理奈</dd></div><div><dt data-i18n="w90803c4d" data-ja="主たる事務所" data-en="Main office">主たる事務所</dt><dd data-i18n="w2109b7fa" data-ja="愛知県大府市（詳細は定款記載）" data-en="Obu City, Aichi (details in the articles of incorporation)">愛知県大府市（詳細は定款記載）</dd></div><div><dt data-i18n="w1bd48362" data-ja="活動拠点" data-en="Base of activities">活動拠点</dt><dd data-i18n="w97a70cec" data-ja="〒474-0025<br>愛知県大府市中央町6丁目25番地 セントロ大府201号" data-en="Centro Obu 201, 6-25 Chuo-cho,<br>Obu City, Aichi 474-0025, Japan">〒474-0025<br>愛知県大府市中央町6丁目25番地 セントロ大府201号</dd></div><div><dt data-i18n="wa51b9afa" data-ja="会計年度" data-en="Fiscal year">会計年度</dt><dd data-i18n="w9e65d41a" data-ja="毎年4月1日〜翌年3月31日" data-en="April 1 to March 31">毎年4月1日〜翌年3月31日</dd></div></dl>
     </div>
   </div>
-</div>
+</section>
+
+<section class="">
+  <div class="in">
+    <h2 data-i18n="w258ae4d2" data-ja="一緒に、<br>つくりませんか。" data-en="Will you build it<br>with us?">一緒に、<br>つくりませんか。</h2>
+    <div>
+<div class="two"><a class="go" href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a><a class="go" href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener" data-i18n="wf69a63a5" data-ja="寄付をする" data-en="Donate">寄付をする</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
-      <div class="footer-tagline">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
+      <div class="footer-tagline" data-i18n="t2c9bd891" data-ja="愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）" data-en="Creating spaces to live authentically, from the Chita Peninsula.<br>NPO kimyo-na-manul">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
     </div>
     <div>
-      <div class="footer-col-title">サイトマップ</div>
+      <div class="footer-col-title" data-i18n="tdb5f29a8" data-ja="サイトマップ" data-en="Site Map">サイトマップ</div>
       <ul class="footer-links">
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="about.html">団体概要</a></li>
+        <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+        <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
         <li><a href="manul-schole.html">まぬるすこれ</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="events.html">イベント</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
-        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener">寄付</a></li>
+        <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+        <li><a href="events.html" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+        <li><a href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener" data-i18n="t9b02ee8b" data-ja="寄付" data-en="Donate">寄付</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Follow Us</div>
       <ul class="footer-links">
         <li><a href="https://www.instagram.com/kimyo_na_manul0423/" target="_blank" rel="noopener">Instagram @kimyo_na_manul0423</a></li>
-        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener">まぬらじ（Podcast）</a></li>
+        <li><a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener">Instagram @manulschole</a></li>
+        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener" data-i18n="t5d5ad3d7" data-ja="まぬらじ（Podcast）" data-en="Manuraji (Podcast)">まぬらじ（Podcast）</a></li>
+        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="t3f6fe8d0" data-ja="公式LINE" data-en="Official LINE">公式LINE</a></li>
       </ul>
     </div>
   </div>
@@ -400,6 +159,7 @@ const observer = new IntersectionObserver(entries => {
 reveals.forEach(el => observer.observe(el));
 </script>
 <script src="assets/main.js?v=2"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script src="assets/sky.js?v=5"></script>
 </body>
 </html>

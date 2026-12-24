@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="Asl8vJE8PZEnxf7R0S0iDRGA7ygkxkPpIfJQhtOvMJY">
 <title>対面イベント｜次回は準備中です — kimyo-na-manul</title>
 <meta name="description" content="NPO法人kimyo-na-manul（愛知県・知多半島）の対面イベントのページです。次回のイベントは準備中です。最新情報はInstagramでお知らせします。">
-<meta name="keywords" content="対面イベント,ボードゲーム,ボードゲーム交流会,大府市,知多半島,りんごの樹,kimyo-na-manul,奇妙なマヌル,居場所,子ども">
+<meta name="keywords" content="対面イベント,ボードゲーム,ボードゲーム交流会,大府市,知多半島,りんごの樹,kimyo-na-manul,奇妙なマヌル,子ども">
 <link rel="canonical" href="https://kmanul.org/events.html">
 <link rel="alternate" hreflang="ja" href="https://kmanul.org/events.html">
 <meta property="og:title" content="対面イベント｜次回は準備中です">
@@ -32,252 +32,92 @@
   ]
 }
 </script>
-<style>
-/* ── イベントページ（対面イベント＝パステルイエロー） ── */
-.ev-hero {
-  background: var(--cream);
-  padding: 120px 0 56px;
-  position: relative;
-  overflow: hidden;
-}
-.ev-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 30% 55%, rgba(245,220,122,0.30) 0%, transparent 68%);
-  pointer-events: none;
-}
-.ev-hero .container { position: relative; z-index: 2; }
-
-.ev-when {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-  background: var(--yellow-soft);
-  border-radius: 999px;
-  padding: 8px 22px;
-  margin-bottom: 24px;
-}
-.ev-when-date {
-  font-size: 22px;
-  font-weight: 700;
-  color: #63500F;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-}
-.ev-when-dow { font-size: 13px; font-weight: 700; color: #63500F; }
-
-.ev-title {
-  font-size: clamp(28px, 6vw, 44px);
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--text);
-  letter-spacing: 0.02em;
-  margin-bottom: 18px;
-  text-wrap: balance;
-}
-.ev-title em { font-style: normal; color: #97790F; }
-.ev-lead {
-  font-size: 16px;
-  line-height: 2;
-  color: var(--text-mid);
-  max-width: 34em;
-  margin-bottom: 28px;
-}
-.ev-countdown {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-.ev-countdown b { font-size: 26px; color: #97790F; font-variant-numeric: tabular-nums; }
-
-/* 当日のながれ */
-.ev-flow { background: var(--warm-white); }
-.ev-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 36px; }
-.ev-step {
-  display: grid;
-  grid-template-columns: 132px 1fr;
-  gap: 20px;
-  align-items: baseline;
-  background: var(--white);
-  border: 1px solid #EDE6DC;
-  border-left: 4px solid #EFE3B8;
-  border-radius: 0 10px 10px 0;
-  padding: 18px 22px;
-}
-.ev-step.hi { border-left-color: #D9BC33; background: var(--yellow-light); }
-.ev-step-time {
-  font-size: 14px;
-  font-weight: 700;
-  color: #97790F;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.ev-step-what { font-size: 17px; font-weight: 700; color: var(--text); }
-.ev-step-note { display: block; font-size: 13.5px; font-weight: 400; color: var(--text-muted); margin-top: 4px; line-height: 1.85; }
-
-/* 参加費 */
-.ev-fee {
-  background: var(--yellow-light);
-  border: 1px solid #EFE3B8;
-  border-radius: 16px;
-  padding: 30px 32px;
-  margin-top: 36px;
-  text-align: center;
-}
-.ev-fee-main { font-size: clamp(19px, 3.4vw, 25px); font-weight: 700; color: #63500F; line-height: 1.6; }
-.ev-fee-note { font-size: 14px; color: var(--text-mid); margin-top: 10px; line-height: 1.9; }
-
-/* 会場 */
-.ev-place { background: var(--white); }
-.ev-place-card {
-  border: 1px solid #EDE6DC;
-  border-radius: 16px;
-  padding: 28px 30px;
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.ev-place-name { font-size: 20px; font-weight: 700; color: var(--text); }
-.ev-place-addr { font-size: 14.5px; color: var(--text-mid); line-height: 1.9; }
-.ev-place-map {
-  align-self: flex-start;
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #97790F;
-  text-decoration: none;
-  border-bottom: 1px solid #EFE3B8;
-  padding-bottom: 2px;
-}
-.ev-place-map:hover { border-bottom-color: #97790F; }
-
-/* 参加のご案内 */
-.ev-join { background: var(--warm-white); text-align: center; }
-.ev-join p { font-size: 15px; color: var(--text-mid); line-height: 2; margin-bottom: 20px; }
-/* 予約なしでも来ていい、という一番の安心材料なので少し強く出す */
-.ev-walkin {
-  display: inline-block;
-  background: var(--yellow-soft);
-  border-radius: 999px;
-  padding: 10px 26px;
-  font-size: 16px !important;
-  font-weight: 700;
-  color: #63500F !important;
-  margin-bottom: 28px !important;
-}
-.btn-line-green {
-  display: inline-block;
-  background: #06C755;
-  color: var(--white);
-  font-size: 15px;
-  font-weight: 700;
-  padding: 16px 40px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: opacity 0.2s;
-}
-.btn-line-green:hover { opacity: 0.88; }
-
-@media (max-width: 600px) {
-  .ev-hero { padding: 96px 0 44px; }
-  .ev-step { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
-  .ev-fee { padding: 24px 20px; }
-  .ev-place-card { padding: 22px 20px; }
-}
-
-/* phone-frame: 520px幅でも同じ組みにする */
-.ev-hero { padding: 96px 0 44px; }
-.ev-step { grid-template-columns: 1fr; gap: 4px; padding: 16px 18px; }
-.ev-fee { padding: 24px 20px; }
-.ev-place-card { padding: 22px 20px; }
-</style>
+<link rel="stylesheet" href="assets/white.css?v=1">
+<link rel="stylesheet" href="assets/sub.css?v=1">
 </head>
-<body class="theme-event">
+<body class="theme-npo">
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <nav>
   <div class="nav-logo">
     <a href="index.html">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
     </a>
   </div>
   <ul class="nav-links">
-    <li><a href="index.html">ホーム</a></li>
-    <li><a href="about.html">団体概要</a></li>
-    <li><a href="manul-schole.html">まぬるすこれ</a></li>
-    <li><a href="activities.html">活動内容</a></li>
-    <li><a href="sns.html">SNS・メディア</a></li>
-    <li><a href="events.html" class="nav-event">イベント</a></li>
-    <li><a href="contact.html" class="nav-cta">お問い合わせ</a></li>
+    <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+    <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
+    <li><a href="manul-schole.html" data-i18n="t5020ef73" data-ja="まぬるすこれ" data-en="Manul Schole">まぬるすこれ</a></li>
+    <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+    <li><a href="sns.html" data-i18n="t2a6d6de8" data-ja="SNS・メディア" data-en="Media">SNS・メディア</a></li>
+    <li><a href="events.html" class="nav-event active" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
   </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">JA</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
   <div class="nav-hamburger">
     <span></span><span></span><span></span>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="ev-hero">
-  <div class="container">
-    <div class="eyebrow eyebrow-yellow reveal">対面イベント</div>
-    <div class="ev-when reveal">
-      <span class="ev-when-date">準備中</span>
-      <span class="ev-when-dow">日程が決まりしだいお知らせします</span>
-    </div>
-    <h1 class="ev-title reveal">次回のイベントは、<br><em>準備中</em>です。</h1>
-    <p class="ev-lead reveal">
-      最新情報はInstagramでお知らせします。5月からは、大府市の「りんごの樹」でボードゲーム交流会などを開いてきました。
-    </p>
-  </div>
+<section class="hero page">
+  <h1 class="tate" data-i18n="wf7af58d0" data-ja="次のイベントは、<br>準備中です。" data-en="The next event<br>is in the works.">次のイベントは、<br>準備中です。</h1>
+  <img class="cat" src="images/manul/party.jpg" alt="パーティー帽のマヌルネコ">
+  <div class="ground"></div>
+  <p class="name"><b data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</b></p>
 </section>
 
-<!-- 会場 -->
-<section class="ev-place">
-  <div class="container">
-    <div class="eyebrow eyebrow-yellow reveal">Place</div>
-    <h2 class="section-title reveal">これまでの会場</h2>
-    <span class="section-title-en reveal">Ringo no Ki, Obu</span>
-
-    <div class="ev-place-card reveal">
-      <div class="ev-place-name">大府市民間教育センター「りんごの樹」</div>
-      <div class="ev-place-addr">愛知県大府市中央町6丁目25番地　セントロ大府201号<br>大府市役所のすぐ隣です。</div>
-      <a class="ev-place-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%A4%A7%E5%BA%9C%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA6%E4%B8%81%E7%9B%AE25%E7%95%AA%E5%9C%B0%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AD%E5%A4%A7%E5%BA%9C" target="_blank" rel="noopener">地図で見る →</a>
+<section class="">
+  <div class="in">
+    <h2 data-i18n="w7037b9a5" data-ja="決まったら、<br>お知らせします。" data-en="We will let you know<br>when it is set.">決まったら、<br>お知らせします。</h2>
+    <div>
+<p data-i18n="w10c4ac8d" data-ja="日程が決まりしだい、Instagramでお知らせします。" data-en="As soon as the date is set, we will announce it on Instagram.">日程が決まりしだい、Instagramでお知らせします。</p>
+<a class="go" href="https://www.instagram.com/kimyo_na_manul0423/" target="_blank" rel="noopener" data-i18n="w81ad460a" data-ja="Instagramを見る" data-en="See our Instagram">Instagramを見る</a>
     </div>
   </div>
 </section>
 
-<!-- 参加のご案内 -->
-<section class="ev-join">
-  <div class="container">
-    <div class="eyebrow eyebrow-yellow reveal" style="justify-content:center;">Join</div>
-    <h2 class="section-title reveal">参加したい方へ</h2>
-    <p class="reveal">
-      次回の日程は、Instagram @kimyo_na_manul0423 でお知らせします。<br>
-      ご質問は、公式LINEからお気軽にどうぞ。
-    </p>
-    <a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" class="btn-line-green reveal">公式LINEで連絡する</a>
+<section class="odd"><div class="spectrum top" role="presentation"></div>
+  <div class="in">
+    <h2 data-i18n="wb36dc7c6" data-ja="これまで。" data-en="So far.">これまで。</h2>
+    <div>
+<p data-i18n="we89e0258" data-ja="2026年5月から、大府市の「りんごの樹」で、ボードゲーム交流会などを開いてきました。" data-en="Since May 2026 we have held board game meetups and more at &quot;Ringo no Ki&quot; in Obu City.">2026年5月から、大府市の「りんごの樹」で、ボードゲーム交流会などを開いてきました。</p>
+<dl class="rows"><div><dt data-i18n="w74e8a57c" data-ja="会場" data-en="Venue">会場</dt><dd data-i18n="w6da820dd" data-ja="大府市民間教育センター「りんごの樹」<br>愛知県大府市中央町6丁目25番地<br>セントロ大府201号<br>大府市役所のすぐ隣です。" data-en="&quot;Ringo no Ki&quot; private education center<br>Centro Obu 201, 6-25 Chuo-cho,<br>Obu City, Aichi, Japan<br>Right next to Obu City Hall.">大府市民間教育センター「りんごの樹」<br>愛知県大府市中央町6丁目25番地<br>セントロ大府201号<br>大府市役所のすぐ隣です。</dd></div></dl>
+<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%A4%A7%E5%BA%9C%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA6%E4%B8%81%E7%9B%AE25%E7%95%AA%E5%9C%B0%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AD%E5%A4%A7%E5%BA%9C" target="_blank" rel="noopener" data-i18n="wac994e90" data-ja="地図で見る" data-en="See on the map">地図で見る</a>
+    </div>
   </div>
 </section>
 
+<section class="">
+  <div class="in">
+    <h2 data-i18n="wcef28eb4" data-ja="聞きたいことが<br>あるとき。" data-en="When you have<br>a question.">聞きたいことが<br>あるとき。</h2>
+    <div>
+<p data-i18n="w90cd921f" data-ja="公式LINEから、いつでもどうぞ。" data-en="Message our official LINE anytime.">公式LINEから、いつでもどうぞ。</p>
+<a class="go" href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="wd8318973" data-ja="公式LINEで聞く" data-en="Ask on our official LINE">公式LINEで聞く</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
-      <div class="footer-tagline">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
+      <div class="footer-tagline" data-i18n="t2c9bd891" data-ja="愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）" data-en="Creating spaces to live authentically, from the Chita Peninsula.<br>NPO kimyo-na-manul">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
     </div>
     <div>
-      <div class="footer-col-title">サイトマップ</div>
+      <div class="footer-col-title" data-i18n="tdb5f29a8" data-ja="サイトマップ" data-en="Site Map">サイトマップ</div>
       <ul class="footer-links">
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="about.html">団体概要</a></li>
+        <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+        <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
         <li><a href="manul-schole.html">まぬるすこれ</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="events.html">イベント</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
-        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener">寄付</a></li>
+        <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+        <li><a href="events.html" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+        <li><a href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener" data-i18n="t9b02ee8b" data-ja="寄付" data-en="Donate">寄付</a></li>
       </ul>
     </div>
     <div>
@@ -285,15 +125,17 @@
       <ul class="footer-links">
         <li><a href="https://www.instagram.com/kimyo_na_manul0423/" target="_blank" rel="noopener">Instagram @kimyo_na_manul0423</a></li>
         <li><a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener">Instagram @manulschole</a></li>
-        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener">まぬらじ（Spotify）</a></li>
-        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener">公式LINE</a></li>
+        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener" data-i18n="t5d5ad3d7" data-ja="まぬらじ（Podcast）" data-en="Manuraji (Podcast)">まぬらじ（Podcast）</a></li>
+        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="t3f6fe8d0" data-ja="公式LINE" data-en="Official LINE">公式LINE</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="footer-legal">
       当サイト（kmanul.org）は、特定非営利活動法人kimyo-na-manul（奇妙なマヌル）の公式サイトです。<br>
-      法人番号：3180005021500<br><br>
+      法人番号：3180005021500
+    </div>
+    <div class="footer-legal" lang="en">
       This website (kmanul.org) is the official website of NPO法人kimyo-na-manul (Kimyo-na-Manul).
     </div>
     <div class="footer-copy">© 2025 NPO法人 kimyo-na-manul. All rights reserved.</div>
@@ -301,6 +143,7 @@
 </footer>
 
 <script src="assets/main.js?v=2"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script src="assets/sky.js?v=5"></script>
 </body>
 </html>
