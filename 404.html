@@ -2,65 +2,102 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ページが見つかりません | kimyo-na-manul（奇妙なマヌル）</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="assets/style.css?v=32">
-<style>
-.error-page {
-  min-height: 100vh;
-  background: var(--navy);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-}
-.error-code {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 120px;
-  font-weight: 700;
-  color: rgba(91,142,196,0.2);
-  line-height: 1;
-  margin-bottom: 16px;
-}
-.error-title {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 16px;
-}
-.error-text {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 14px;
-  color: rgba(255,255,255,0.5);
-  line-height: 2;
-  margin-bottom: 32px;
-}
-.error-links {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-</style>
+<link rel="stylesheet" href="assets/white.css?v=1">
+<link rel="stylesheet" href="assets/sub.css?v=1">
 </head>
 <body class="theme-npo">
 <canvas id="sky" aria-hidden="true"></canvas>
-<div class="error-page">
-  <div class="error-code">404</div>
-  <img src="images/manul/cover-eyes.jpg" alt="目をおおうマヌル" style="width:140px;height:140px;display:block;margin:0 auto 16px;border-radius:50%;object-fit:cover;">
-  <h1 class="error-title">ページが見つかりません</h1>
-  <p class="error-text">お探しのページは移動または削除された可能性があります。</p>
-  <div class="error-links">
-    <a href="index.html" class="btn-sky">ホームに戻る</a>
-    <a href="manul-schole.html" class="btn-outline-white">まぬるすこれを見る</a>
-    <a href="contact.html" class="btn-outline-white">お問い合わせ</a>
+
+<nav>
+  <div class="nav-logo">
+    <a href="index.html">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
+    </a>
   </div>
-</div>
+  <ul class="nav-links">
+    <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+    <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
+    <li><a href="manul-schole.html" data-i18n="t5020ef73" data-ja="まぬるすこれ" data-en="Manul Schole">まぬるすこれ</a></li>
+    <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+    <li><a href="sns.html" data-i18n="t2a6d6de8" data-ja="SNS・メディア" data-en="Media">SNS・メディア</a></li>
+    <li><a href="events.html" class="nav-event" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">JA</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="nav-hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero page">
+  <h1 class="tate" data-i18n="w3d037a75" data-ja="このページは、<br>見つかりません。" data-en="This page<br>can't be found.">このページは、<br>見つかりません。</h1>
+  <img class="cat" src="images/manul/cover-eyes.jpg" alt="目をかくすマヌルネコ">
+  <div class="ground"></div>
+  <p class="name"><b>404</b></p>
+</section>
+
+<section class="">
+  <div class="in">
+    <h2 data-i18n="w9bcf01f8" data-ja="ここから、<br>どうぞ。" data-en="Start<br>from here.">ここから、<br>どうぞ。</h2>
+    <div>
+<p data-i18n="wfe9d5a73" data-ja="ページが移動したか、なくなったのかもしれません。" data-en="The page may have moved or been removed.">ページが移動したか、なくなったのかもしれません。</p>
+<div class="two"><a class="go" href="index.html" data-i18n="w7c55e296" data-ja="ホームに戻る" data-en="Back to home">ホームに戻る</a><a class="go" href="manul-schole.html" data-i18n="w3220cee5" data-ja="まぬるすこれについて" data-en="About Manul Schole">まぬるすこれについて</a><a class="go" href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
+      <div class="footer-tagline" data-i18n="t2c9bd891" data-ja="愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）" data-en="Creating spaces to live authentically, from the Chita Peninsula.<br>NPO kimyo-na-manul">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="tdb5f29a8" data-ja="サイトマップ" data-en="Site Map">サイトマップ</div>
+      <ul class="footer-links">
+        <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+        <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
+        <li><a href="manul-schole.html">まぬるすこれ</a></li>
+        <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+        <li><a href="events.html" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+        <li><a href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener" data-i18n="t9b02ee8b" data-ja="寄付" data-en="Donate">寄付</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow Us</div>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/kimyo_na_manul0423/" target="_blank" rel="noopener">Instagram @kimyo_na_manul0423</a></li>
+        <li><a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener">Instagram @manulschole</a></li>
+        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener" data-i18n="t5d5ad3d7" data-ja="まぬらじ（Podcast）" data-en="Manuraji (Podcast)">まぬらじ（Podcast）</a></li>
+        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="t3f6fe8d0" data-ja="公式LINE" data-en="Official LINE">公式LINE</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">
+      当サイト（kmanul.org）は、特定非営利活動法人kimyo-na-manul（奇妙なマヌル）の公式サイトです。<br>
+      法人番号：3180005021500
+    </div>
+    <div class="footer-legal" lang="en">
+      This website (kmanul.org) is the official website of NPO法人kimyo-na-manul (Kimyo-na-Manul).
+    </div>
+    <div class="footer-copy">© 2025 NPO法人 kimyo-na-manul. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=2"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script src="assets/sky.js?v=5"></script>
 </body>
 </html>

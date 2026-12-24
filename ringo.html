@@ -8,172 +8,92 @@
 <meta name="description" content="大府市民間教育センター「りんごの樹」。面白いことが始まる場所。愛知県大府市中央町６丁目25番地セントロ大府201号。">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="assets/style.css?v=32">
-<style>
-.hero {
-  min-height: 100vh;
-  background: var(--cream);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 100px 48px 80px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(91,142,196,0.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-.coming-label {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 11px;
-  color: var(--sky);
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  margin-bottom: 32px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.coming-label::before,
-.coming-label::after {
-  content: '';
-  display: block;
-  width: 40px; height: 1px;
-  background: var(--sky);
-}
-.hero-title {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: clamp(36px, 6vw, 72px);
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.2;
-  margin-bottom: 12px;
-  letter-spacing: 0.05em;
-}
-.hero-title-en {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: clamp(14px, 2vw, 18px);
-  font-style: italic;
-  color: var(--text-muted);
-  margin-bottom: 32px;
-  display: block;
-}
-.hero-catch {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: clamp(18px, 2.5vw, 26px);
-  font-weight: 400;
-  color: var(--text-mid);
-  line-height: 1.8;
-  max-width: 600px;
-  margin-bottom: 48px;
-}
-.hero-catch em { font-style: normal; color: var(--sky); }
-.info-block {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(91,142,196,0.2);
-  border-radius: 16px;
-  padding: 32px 40px;
-  max-width: 520px;
-  width: 100%;
-  margin-bottom: 40px;
-  text-align: left;
-}
-.info-row {
-  display: flex;
-  gap: 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  align-items: flex-start;
-}
-.info-row:last-child { border-bottom: none; }
-.info-label {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 10px;
-  color: var(--sky);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  width: 56px;
-  flex-shrink: 0;
-  padding-top: 3px;
-}
-.info-value {
-  font-family: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-  font-size: 14px;
-  color: var(--text-mid);
-  line-height: 1.8;
-}
-</style>
+<link rel="stylesheet" href="assets/white.css?v=1">
+<link rel="stylesheet" href="assets/sub.css?v=1">
 </head>
 <body class="theme-npo">
 <canvas id="sky" aria-hidden="true"></canvas>
 
-
 <nav>
   <div class="nav-logo">
     <a href="index.html">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
     </a>
   </div>
   <ul class="nav-links">
-    <li><a href="index.html">ホーム</a></li>
-    <li><a href="about.html">団体概要</a></li>
-    <li><a href="manul-schole.html">まぬるすこれ</a></li>
-    <li><a href="activities.html">活動内容</a></li>
-    <li><a href="sns.html">SNS・メディア</a></li>
-    <li><a href="events.html" class="nav-event">イベント</a></li>
-    <li><a href="contact.html" class="nav-cta">お問い合わせ</a></li>
+    <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+    <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
+    <li><a href="manul-schole.html" data-i18n="t5020ef73" data-ja="まぬるすこれ" data-en="Manul Schole">まぬるすこれ</a></li>
+    <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+    <li><a href="sns.html" data-i18n="t2a6d6de8" data-ja="SNS・メディア" data-en="Media">SNS・メディア</a></li>
+    <li><a href="events.html" class="nav-event" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
   </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">JA</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
   <div class="nav-hamburger">
     <span></span><span></span><span></span>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="coming-label">Coming Soon</div>
-  <h1 class="hero-title">りんごの樹</h1>
-  <span class="hero-title-en">Ringo no Ki — Community Center, Obu</span>
-  <p class="hero-catch">
-    地域の市民があつまる。<br>
-    <em>面白いことが、始まる場所。</em>
-  </p>
-  <div class="info-block">
-    <div class="info-row">
-      <div class="info-label">場所</div>
-      <div class="info-value">愛知県大府市中央町６丁目25番地<br>セントロ大府201号</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">概要</div>
-      <div class="info-value">大府市民間教育センター。<br>まぬるすこれの拠点でもあります。</div>
-    </div>
-    <div class="info-row">
-      <div class="info-label">詳細</div>
-      <div class="info-value">準備中。近日公開予定です。</div>
-    </div>
-  </div>
-  <a href="index.html" class="btn-sky">← トップに戻る</a>
+<!-- HERO -->
+<section class="hero page">
+  <h1 class="tate" data-i18n="wce3f978b" data-ja="面白いことが、<br>始まる場所。" data-en="Where fun things<br>begin.">面白いことが、<br>始まる場所。</h1>
+  <img class="cat" src="images/manul/sparkle.jpg" alt="目をかがやかせるマヌルネコ">
+  <div class="ground"></div>
+  <p class="name"><b data-i18n="w5e3523e1" data-ja="りんごの樹" data-en="Ringo no Ki">りんごの樹</b></p>
 </section>
 
+<section class="">
+  <div class="in">
+    <h2 data-i18n="w33683303" data-ja="地域の市民が、<br>あつまる。" data-en="Where local people<br>gather.">地域の市民が、<br>あつまる。</h2>
+    <div>
+<p data-i18n="wef0e0317" data-ja="大府市民間教育センターです。まぬるすこれの拠点でもあります。" data-en="A private education center in Obu City. It is also the home of Manul Schole.">大府市民間教育センターです。まぬるすこれの拠点でもあります。</p>
+<p data-i18n="wc30fd7f8" data-ja="くわしい内容は、準備中です。" data-en="More details are on the way.">くわしい内容は、準備中です。</p>
+<a class="go" href="manul-schole.html" data-i18n="w3220cee5" data-ja="まぬるすこれについて" data-en="About Manul Schole">まぬるすこれについて</a>
+    </div>
+  </div>
+</section>
+
+<section class="odd"><div class="spectrum top" role="presentation"></div>
+  <div class="in">
+    <h2 data-i18n="wb36dc7c6" data-ja="これまで。" data-en="So far.">これまで。</h2>
+    <div>
+<p data-i18n="we89e0258" data-ja="2026年5月から、大府市の「りんごの樹」で、ボードゲーム交流会などを開いてきました。" data-en="Since May 2026 we have held board game meetups and more at &quot;Ringo no Ki&quot; in Obu City.">2026年5月から、大府市の「りんごの樹」で、ボードゲーム交流会などを開いてきました。</p>
+<a class="go" href="events.html" data-i18n="w4f60c705" data-ja="次のイベント" data-en="Next event">次のイベント</a>
+    </div>
+  </div>
+</section>
+
+<section class="" id="access">
+  <div class="in">
+    <h2 data-i18n="w8a261317" data-ja="場所" data-en="Location">場所</h2>
+    <div>
+<p data-i18n="w97a70cec" data-ja="〒474-0025<br>愛知県大府市中央町6丁目25番地 セントロ大府201号" data-en="Centro Obu 201, 6-25 Chuo-cho,<br>Obu City, Aichi 474-0025, Japan">〒474-0025<br>愛知県大府市中央町6丁目25番地 セントロ大府201号</p>
+<p data-i18n="weeb87a83" data-ja="JR大府駅から、歩いて約10分。" data-en="About a 10-minute walk from JR Obu Station.">JR大府駅から、歩いて約10分。</p>
+<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%A4%A7%E5%BA%9C%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA6%E4%B8%81%E7%9B%AE25%E7%95%AA%E5%9C%B0%20%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AD%E5%A4%A7%E5%BA%9C" target="_blank" rel="noopener" data-i18n="wac994e90" data-ja="地図で見る" data-en="See on the map">地図で見る</a>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
-      <div class="footer-tagline">大府市民間教育センター「りんごの樹」<br>NPO法人 kimyo-na-manul</div>
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
+      <div class="footer-tagline" data-i18n="t2c9bd891" data-ja="愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）" data-en="Creating spaces to live authentically, from the Chita Peninsula.<br>NPO kimyo-na-manul">愛知県・知多半島から、自分らしく生きる場所をつくる。<br>NPO法人 kimyo-na-manul（奇妙なマヌル）</div>
     </div>
     <div>
-      <div class="footer-col-title">サイト</div>
+      <div class="footer-col-title" data-i18n="tdb5f29a8" data-ja="サイトマップ" data-en="Site Map">サイトマップ</div>
       <ul class="footer-links">
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="about.html">団体概要</a></li>
+        <li><a href="index.html" data-i18n="ted28cf13" data-ja="ホーム" data-en="Home">ホーム</a></li>
+        <li><a href="about.html" data-i18n="t7157b08d" data-ja="団体概要" data-en="About">団体概要</a></li>
         <li><a href="manul-schole.html">まぬるすこれ</a></li>
-        <li><a href="activities.html">活動内容</a></li>
-        <li><a href="events.html">イベント</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
-        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener">寄付</a></li>
+        <li><a href="activities.html" data-i18n="t959b5b69" data-ja="活動内容" data-en="Activities">活動内容</a></li>
+        <li><a href="events.html" data-i18n="te18b1ea1" data-ja="イベント" data-en="Events">イベント</a></li>
+        <li><a href="contact.html" data-i18n="t44ff6d3f" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a></li>
+        <li><a href="https://congrant.com/project/kimyo-na-manul/20646" target="_blank" rel="noopener" data-i18n="t9b02ee8b" data-ja="寄付" data-en="Donate">寄付</a></li>
       </ul>
     </div>
     <div>
@@ -181,8 +101,8 @@
       <ul class="footer-links">
         <li><a href="https://www.instagram.com/kimyo_na_manul0423/" target="_blank" rel="noopener">Instagram @kimyo_na_manul0423</a></li>
         <li><a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener">Instagram @manulschole</a></li>
-        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener">まぬらじ（Spotify）</a></li>
-        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener">公式LINE</a></li>
+        <li><a href="https://open.spotify.com/show/4pCX4vRVYYnigfrbYCAyXj" target="_blank" rel="noopener" data-i18n="t5d5ad3d7" data-ja="まぬらじ（Podcast）" data-en="Manuraji (Podcast)">まぬらじ（Podcast）</a></li>
+        <li><a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="t3f6fe8d0" data-ja="公式LINE" data-en="Official LINE">公式LINE</a></li>
       </ul>
     </div>
   </div>
@@ -199,6 +119,7 @@
 </footer>
 
 <script src="assets/main.js?v=2"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script src="assets/sky.js?v=5"></script>
 </body>
 </html>
