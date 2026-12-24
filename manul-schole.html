@@ -122,265 +122,75 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/white.css?v=1">
 <style>
-/* 色は3つ：生成り・こげ茶・ロゴの緑 */
-body.theme-schole {
-  --paper: #FFFDF6; --tint: #F3ECDA; --rule: #DDD2BA;
-  --ink: #3A2C22; --ink2: #65554A;
-  --green: #2F7A2C; --green-dark: #24611F; --green-light: #E3EBD3; --green-bg: var(--tint);
-  --cream: var(--paper); --warm-white: var(--paper); --stone: var(--tint);
-  --text: var(--ink); --text-mid: var(--ink); --text-muted: var(--ink2); --navy: var(--ink);
-  background: var(--paper); line-height: 1.8; line-break: strict;
+/* まぬるすこれ */
+.hero h1 { font-size: 34px; }
+.hero .cat { left: 24px; width: 168px; }
+.hero .ground, .hero .cat { animation-delay: 0s; }
+section .in > h2 { margin-bottom: 40px; }
+.free .in ul { list-style: none; margin: 0 0 40px; padding: 0; }
+.free li { font-size: 20px; line-height: 2.3; letter-spacing: .08em; }
+.pic { margin: 88px 0 0; } .pic img { display: block; width: 100%; } .pic.r { margin-left: 76px; margin-right: calc(var(--g) * -1); } .pic.l { margin-right: 96px; margin-left: calc(var(--g) * -1); }
+.day ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+.day li { display: grid; grid-template-columns: 88px 1fr; align-items: baseline; }
+.day b, .day span { font-weight: 400; font-size: 17px; letter-spacing: .04em; line-height: 1.8; } .day b { font-size: 15px; color: var(--sub); }
+.day small { display: block; font-size: 14px; line-height: 1.9; color: var(--sub); }
+.rows { margin: 0; } .rows div { border-top: 1px solid var(--hair); padding: 22px 0; } .rows div:last-child { border-bottom: 1px solid var(--hair); }
+.rows dt { font-size: 14px; color: var(--sub); letter-spacing: .04em; line-height: 1.8; } .rows dd { margin: 4px 0 0; font-size: 16px; line-height: 2; }
+.fees div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .fees dt { font-size: 15px; color: var(--ink); } .fees dd { margin: 0; white-space: nowrap; } .fees small { display: block; font-size: 13px; color: var(--sub); }
+.odd .spectrum { margin-bottom: 88px; }
+.who .in img { display: block; width: 58%; margin: 0 0 32px; }
+.who h2 { font-size: 20px; margin-bottom: 8px !important; }
+
+.greet { position: relative; height: 170px; margin: 0 calc(var(--g) * -1) 64px; border-bottom: 1px solid var(--line); } .greet img { position: absolute; right: 0; bottom: 0; width: 164px; display: block; }
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 28px; } .steps b { display: block; font-weight: 400; font-size: 17px; letter-spacing: .04em; line-height: 1.8; } .steps p { font-size: 14px; line-height: 2; color: var(--sub); }
+.faq { margin-top: 88px; } .faq h3 { font-weight: 400; font-size: 20px; letter-spacing: .08em; margin: 0 0 28px; }
+.faq details { border-top: 1px solid var(--hair); } .faq details:last-child { border-bottom: 1px solid var(--hair); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-size: 15px; line-height: 1.8; } .faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 11px; height: 11px; background: linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat, linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat; } .faq details[open] summary::after { background: linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat; }
+.faq details p { font-size: 14px; padding-bottom: 20px; margin: 0; }
+
+.trial-form { display: grid; gap: 44px; margin-top: 96px; scroll-margin-top: 100px; background: none; padding: 0; border: 0; box-shadow: none; opacity: 1; transform: none; }
+.trial-field { display: grid; gap: 8px; min-width: 0; } .trial-label { font-size: 14px; font-weight: 400; letter-spacing: .04em; } .trial-req { color: var(--sub); font-size: 13px; margin-left: 10px; }
+.trial-hint { font-size: 13px; line-height: 1.9; color: var(--sub); display: block; } .trial-dates { display: grid; gap: 24px; margin-top: 12px; }
+.trial-input, .trial-select, .trial-textarea { width: 100%; min-width: 0; font-size: 16px; color: var(--ink); background: #fff; border: 0; border-bottom: 1px solid #7D8387; border-radius: 0; padding: 10px 0; min-height: 46px; -webkit-appearance: none; appearance: none; }
+.trial-select { background: linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 9px center/6px 6px no-repeat, linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 3px center/6px 6px no-repeat; }
+.trial-textarea { min-height: 120px; line-height: 2; resize: vertical; }
+.trial-input:focus, .trial-select:focus, .trial-textarea:focus { outline: 0; border-bottom: 2px solid var(--ink); padding-bottom: 9px; } .trial-form [aria-invalid] { border-bottom-color: #A3261D; }
+.trial-choices { display: grid; gap: 18px; margin-top: 8px; } .trial-choice { display: grid; grid-template-columns: 20px 1fr; gap: 14px; align-items: start; font-size: 16px; line-height: 1.7; cursor: pointer; background: none; border: 0; padding: 0; } .trial-choice input { accent-color: var(--ink); width: 18px; height: 18px; margin: 5px 0 0; } .trial-choice small { display: block; font-size: 13px; color: var(--sub); }
+.trial-error { display: none; font-size: 14px; color: #A3261D; } .trial-error.show { display: block; }
+.trial-send { display: grid; gap: 22px; justify-items: start; } .trial-send button { font-size: 15px; font-weight: 400; letter-spacing: .06em; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); cursor: pointer; } .trial-send .trial-line { background: var(--ink); color: #fff; padding: 17px 44px; border: 0; }
+.trial-note { font-size: 13px; line-height: 2; color: var(--sub); }
+.trial { scroll-margin-top: 90px; } .contact { scroll-margin-top: 90px; } .contact .rows { margin-top: 56px; }
+
+.sticky-cta { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); transition: transform .25s, visibility .25s; } .sticky-cta.hide { transform: translateY(110%); visibility: hidden; }
+.sticky-cta a { display: grid; place-items: center; min-height: 54px; font-size: 14px; letter-spacing: .06em; color: var(--ink); text-decoration: none; } .sticky-cta .sticky-visit { background: var(--ink); color: #fff; }
+footer { padding-bottom: 110px; }
+
+@media (max-width: 899px) {
+  .hero .cat { bottom: 198px; } .hero .ground { bottom: 197px; } .hero .name { bottom: 98px; }
 }
-nav { background: var(--paper); backdrop-filter: none; border-bottom: 1px solid var(--rule) !important; }
-.container { padding: 0 24px; }
-/* 背後の「空」が透けないよう、区切りごとに背景を付ける */
-section { padding: 56px 0; background: var(--paper); }
-section.tint { background: var(--tint); }
-.ttl, .section-title { font-size: 28px; font-weight: 700; line-height: 1.5; letter-spacing: 0; color: var(--ink); margin-bottom: 24px; text-wrap: balance; }
-.lead, .section-lead { font-size: 16px; line-height: 1.9; color: var(--ink); margin-bottom: 16px; max-width: none; }
-h3 { font-size: 18px; font-weight: 700; line-height: 1.6; color: var(--ink); }
-.note { font-size: 14px; line-height: 1.8; color: var(--ink2); }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-
-/* 最初の画面 */
-.hero { padding: 88px 0 64px; }
-.hero-bg, .hero-right { display: none; }
-.hero-content { padding: 0 24px; }
-.hero-logo img { width: 208px; height: auto; display: block; margin-bottom: 32px; }
-.hero-overline { font-size: 13px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px; }
-.hero-headline { font-size: 40px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 16px; }
-.hero-citizen { font-size: 18px; font-weight: 700; line-height: 1.7; margin-bottom: 16px; }
-.hero-catch { font-size: 16px; line-height: 1.8; margin-bottom: 32px; }
-.hero-actions { display: grid; gap: 12px; }
-.hero-actions a, .btn-line, .btn-insta { display: block; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.5; padding: 16px 20px; border-radius: 8px; text-decoration: none; box-shadow: none; }
-.hero-actions .btn-green, .btn-line { background: var(--green); color: #fff; border: 0; }
-.hero-actions .btn-green:hover, .btn-line:hover { background: var(--green-dark); transform: none; box-shadow: none; }
-.hero-actions .btn-outline-white, .btn-insta { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
-.hero-actions .textlink { font-size: 15px; padding: 8px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.hero-reassure { font-size: 14px; color: var(--ink2); margin-top: 12px; }
-
-/* 線だけで分ける文章の並び */
-.line { padding: 20px 0; border-top: 1px solid var(--rule); }
-.line p { font-size: 15px; line-height: 1.9; margin-top: 4px; }
-.lines { margin-top: 32px; border-bottom: 1px solid var(--rule); }
-.essay { display: grid; gap: 32px; }
-.essay .line { padding: 0; border: 0; }
-.essay h3 { font-size: 20px; }
-.kids .line:first-child { border-top: 0; padding-top: 0; }
-.who { font-size: 15px; border-top: 1px solid var(--rule); padding-top: 20px; }
-.who b { margin-right: 16px; }
-.ask { display: flex; align-items: center; gap: 16px; margin-top: 40px; }
-.ask img { flex: none; width: 88px; height: auto; }
-.ask p { font-size: 16px; font-weight: 700; line-height: 1.8; }
-.ask em { font-style: normal; }
-
-/* 学び方 → 1日の予定表（このページの見せ場） */
-.program { padding-bottom: 40px; }
-.program .big { font-size: clamp(18px, 5.1vw, 22px); font-weight: 700; line-height: 1.7; margin-bottom: 16px; }
-section.dayflow { background: var(--green); padding: 128px 0 72px; }
-.dayflow .container { padding: 0 16px; }
-.board { position: relative; }
-.peek { position: absolute; right: 20px; top: -88px; width: 136px; height: auto; }
-.sheet { position: relative; background: var(--paper); padding: 40px 20px 24px; box-shadow: 0 2px 6px rgba(30,40,15,0.25); }
-.sheet::before { content: ''; position: absolute; top: -12px; left: 24px; width: 88px; height: 26px; background: #E6D9B4; transform: rotate(-3deg); }
-.sheet h2, .sheet h3, .sheet .t { font-family: 'Klee One', 'BIZ UDPGothic', sans-serif; font-weight: 600; }
-.sheet h2 { font-size: 32px; line-height: 1.4; margin-bottom: 16px; }
-.sheet ol { list-style: none; }
-.sheet li { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 16px 0; border-top: 1.5px dashed #C9BB9A; }
-.sheet .t { font-size: 19px; line-height: 1.6; color: var(--green); font-variant-numeric: tabular-nums; }
-.sheet h3 { font-size: 20px; line-height: 1.5; }
-.sheet li p { font-size: 14px; line-height: 1.8; }
-.sheet .lunch { position: relative; padding: 24px 0; }
-.sheet .lunch h3 { font-size: 24px; padding-right: 72px; white-space: nowrap; }
-.sheet .lunch p { font-size: 15px; margin-top: 8px; }
-.pot { position: absolute; right: 0; top: 12px; width: 64px; height: auto; color: var(--green); }
-
-/* 人・高等部・費用 */
-.person { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: start; }
-.person img { width: 132px; height: 160px; object-fit: cover; object-position: top; border-radius: 8px; background: var(--tint); }
-.person p { font-size: 15px; margin-top: 4px; }
-.years { list-style: none; margin: 24px 0 16px; }
-.years li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid #CFC2A5; }
-.years .y { font-size: 15px; font-weight: 700; line-height: 1.9; color: var(--green); }
-.years p { font-size: 15px; }
-.fees { width: 100%; border-collapse: collapse; }
-.fees caption { text-align: left; font-size: 18px; font-weight: 700; padding-bottom: 12px; }
-.fees tr { border-top: 1px solid var(--rule); }
-.fees tr:last-child { border-bottom: 1px solid var(--rule); }
-.fees th { text-align: left; font-size: 15px; font-weight: 400; padding: 14px 8px 14px 0; line-height: 1.6; }
-.fees small { display: block; font-size: 13px; color: var(--ink2); }
-.fees td { text-align: right; font-size: 18px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.parents .lines { margin-top: 40px; }
-
-/* Instagram */
-section.insta-banner { background: var(--tint); }
-.insta-banner h2 { font-size: 22px; line-height: 1.6; margin-bottom: 12px; }
-.insta-banner p { font-size: 15px; }
-
-/* 申し込み */
-.trial .section-title, .trial .section-lead { text-align: left !important; }
-.trial-steps { list-style: none; counter-reset: st; margin: 24px 0 0; }
-.trial-steps li { counter-increment: st; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 12px 0; }
-.trial-steps li::before { content: counter(st); width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--green); color: var(--green); font-weight: 700; display: grid; place-items: center; }
-.trial-steps b { font-size: 17px; }
-.trial-steps p { font-size: 15px; }
-.trial-faq { margin-top: 32px; }
-.trial-faq h3 { margin-bottom: 12px; }
-.trial-faq details { border-top: 1px solid var(--rule); }
-.trial-faq details:last-child { border-bottom: 1px solid var(--rule); }
-.trial-faq summary { cursor: pointer; list-style: none; position: relative; padding: 16px 32px 16px 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
-.trial-faq summary::-webkit-details-marker { display: none; }
-.trial-faq summary::after { content: '＋'; position: absolute; right: 4px; top: 16px; color: var(--green); }
-.trial-faq details[open] summary::after { content: '−'; }
-.trial-faq details p { font-size: 15px; line-height: 1.9; padding-bottom: 16px; }
-.trial-form { scroll-margin-top: 80px; margin: 40px -24px 0; background: var(--tint); padding: 32px 24px; display: grid; gap: 24px; }
-.trial-field { display: grid; gap: 8px; }
-.trial-label { font-size: 16px; font-weight: 700; }
-.trial-req { font-size: 13px; font-weight: 700; color: var(--green); margin-left: 8px; }
-.trial-hint { font-size: 14px; color: var(--ink2); line-height: 1.7; }
-.trial-input, .trial-select, .trial-textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #9C8C78; border-radius: 6px; padding: 12px; min-height: 48px; }
-.trial-textarea { min-height: 112px; resize: vertical; }
-.trial-input[aria-invalid="true"], .trial-select[aria-invalid="true"] { border: 2px solid var(--red-dark); }
-.trial-choices { display: grid; gap: 8px; }
-.trial-choice { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #9C8C78; border-radius: 6px; padding: 12px; font-size: 16px; line-height: 1.6; cursor: pointer; }
-.trial-choice:has(input:checked) { border: 2px solid var(--green); padding: 11px; font-weight: 700; }
-.trial-choice input { accent-color: var(--green); width: 20px; height: 20px; flex: none; }
-.trial-choice small { display: block; font-size: 14px; font-weight: 400; color: var(--ink2); }
-.trial-dates { display: grid; gap: 12px; }
-.trial-error { display: none; font-size: 15px; font-weight: 700; color: var(--red-dark); }
-.trial-error.show { display: block; }
-.trial-send { display: grid; gap: 12px; }
-.trial-send button { font: inherit; font-size: 16px; font-weight: 700; border-radius: 8px; padding: 16px; cursor: pointer; }
-.trial-send .trial-line { background: var(--green); color: #fff; border: 0; }
-.trial-send .trial-mail { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
-.trial-note { font-size: 14px; color: var(--ink2); }
-
-/* 連絡先 */
-.contact-info { margin: 24px 0 40px; }
-.contact-row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 15px; }
-.contact-row:last-child { border-bottom: 1px solid var(--rule); }
-.contact-label { font-weight: 700; }
-.line-cta-box h3 { font-size: 22px; margin-bottom: 8px; }
-.line-cta-box p { font-size: 15px; margin-bottom: 16px; }
-.line-qr { margin: 24px 0 8px; }
-.line-alt { font-size: 15px; margin-top: 16px; }
-.line-alt a { display: block; color: var(--green); font-weight: 700; text-underline-offset: 4px; }
-
-/* 画面の下のボタン */
-.sticky-cta { display: none; }
-@media (max-width: 900px) {
-  .sticky-cta { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); transition: transform 0.2s, visibility 0.2s; }
-  .sticky-cta.hide { transform: translateY(110%); visibility: hidden; }
-  .sticky-cta a { flex: 1; min-height: 48px; display: grid; place-items: center; text-align: center; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
-  .sticky-visit { background: var(--green); color: #fff; }
-  .sticky-line { color: var(--green); border: 1.5px solid var(--green); }
-  body { padding-bottom: 72px; }
+@media (max-width: 899px) and (max-height: 760px) { .hero h1 { font-size: 28px; } .hero .cat { width: 122px; bottom: 170px; } .hero .ground { bottom: 169px; } .hero .name { bottom: 78px; } }
+@media (min-width: 900px) {
+  .hero h1 { font-size: 46px; } .hero .cat { left: 12vw; width: 210px; }
+  .in { display: grid; grid-template-columns: 5fr 6fr; gap: 5vw; padding: 0 8vw; } section .in > h2 { margin-bottom: 0; }
+  .free .in { row-gap: 120px; } .pic { margin: 0; } .pic.r { margin: 0; } .pic.l { margin: 120px 0 0; }
+  .who .in img { width: 100%; margin: 0; } .greet { height: 230px; } .greet img { width: 220px; }
+  .trial-form { margin-top: 0; } .faq { margin-top: 120px; } .trial-dates { grid-template-columns: 1fr 1fr; }
+  .sticky-cta { display: none; } footer { padding-bottom: 60px; }
 }
-@media (max-width: 380px) { .hero-headline { font-size: 36px; } .sheet { padding: 40px 16px 24px; } .sheet .lunch h3 { font-size: 22px; } }
-/* 日本語より長い言語では折り返す */
-html:not([lang="ja"]) .sheet .lunch h3 { white-space: normal; }
-
-/* ===== 見本2：白・こげ茶・緑。写真と大きな文字が主役 ===== */
-body.theme-schole { --paper: #fff; --tint: #EEF5E8; --rule: #D9DED3; --ink: #2E241D; --ink2: #5F564E; }
-.container { padding: 0 20px; }
-.ttl { font-size: 32px; line-height: 1.4; margin-bottom: 20px; }
-.ph { position: relative; margin: 0; }
-.ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tag { position: absolute; left: 0; bottom: 0; background: var(--ink); color: #fff; font-size: 13px; line-height: 1; padding: 6px 8px; }
-.slot { border: 2px dashed currentColor; min-height: 200px; display: grid; place-items: center; padding: 24px; }
-.slot b { font-size: 16px; } .slot p { font-size: 14px; line-height: 1.8; margin-top: 8px; }
-
-section.hero { display: block; padding: 80px 0 48px; }
-.hero .logo { width: 132px; height: auto; display: block; margin-bottom: 28px; }
-.hero h1 { font-weight: 700; color: var(--green); font-size: min(23vw, 122px); line-height: 1.1; letter-spacing: -0.04em; margin-left: -0.04em; white-space: nowrap; }
-.hero h1 span { display: block; font-size: min(7.6vw, 40px); line-height: 1.5; letter-spacing: 0; color: var(--ink); margin-left: 0.1em; }
-.hero .sub { font-size: 17px; font-weight: 700; line-height: 1.7; margin: 16px 0 28px; }
-.hero .full { aspect-ratio: 4 / 3; }
-.hero .facts { font-size: 16px; line-height: 1.8; margin: 20px 0 24px; }
-
-.concept { padding-bottom: 72px !important; }
-.concept .lead { font-size: 17px; }
-
-section.program { padding: 0 0 72px; }
-.mix { display: grid; grid-template-columns: 1fr 1fr; }
-.mix ul { list-style: none; padding: 4px 0 0 20px; font-size: min(4.9vw, 25px); font-weight: 700; line-height: 2; white-space: nowrap; }
-.mix .ph { aspect-ratio: 1; }
-.mix .b { grid-column: 1 / 3; width: 78%; aspect-ratio: 7 / 6; margin-top: -28px; border: solid #fff; border-width: 8px 8px 0 0; }
-.mix > p { grid-column: 1 / 3; padding: 20px 20px 0; font-size: 16px; }
-
-section.day { background: var(--green); color: #fff; padding: 0 0 56px; }
-.day .full { aspect-ratio: 384 / 180; }
-.day h2 { font-size: 28px; line-height: 1.4; margin: 32px 0 12px; }
-.day ol { list-style: none; margin-bottom: 40px; }
-.day li { display: grid; grid-template-columns: 92px 1fr; padding: 12px 0; font-size: 19px; font-weight: 700; line-height: 1.5; }
-.day li b { font-variant-numeric: tabular-nums; }
-.day small { display: block; font-size: 15px; font-weight: 400; line-height: 1.7; }
-.day .lunch { background: #fff; color: var(--ink); margin: 12px -20px; padding: 24px 20px; font-size: min(7.4vw, 36px); line-height: 1.3; }
-.day .lunch b { font-size: 19px; line-height: 2.2; color: var(--green); }
-.day .lunch small { margin-top: 8px; font-size: 16px; }
-
-.local .container { display: grid; grid-template-columns: auto 1fr; gap: 20px; }
-.local h2 { writing-mode: vertical-rl; order: 2; justify-self: end; font-size: 34px; line-height: 1.5; letter-spacing: 0.04em; }
-.local .tall { order: 1; width: min(58vw, 320px); min-height: 380px; color: var(--green); }
-.local p:last-child { grid-column: 1 / 3; order: 3; font-size: 16px; }
-
-section.fit { background: var(--tint); padding: 56px 0 0; overflow: hidden; }
-.fit .q { font-size: min(9.6vw, 48px); font-weight: 700; line-height: 1.4; margin: 0 0 16px -0.5em; }
-.fit p { font-size: 16px; margin-bottom: 12px; }
-.fit .cat { display: block; width: 92%; margin: 24px auto -34%; }
-
-section.youth { padding: 0 0 56px; }
-.youth .ph { aspect-ratio: 789 / 487; margin: 56px 0 32px 20px; }
-.youth .ttl { margin-bottom: 4px; }
-.flow { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 21px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
-.flow span + span::before { content: '→'; margin-right: 12px; font-weight: 400; }
-.parents, section.insta-banner { background: var(--tint); }
-.team { background: #fff; }
-section.insta-banner { background: #fff; padding-top: 0; }
-.parents .line { padding: 14px 0; }
-/* 日本語より長い言語 */
-html:not([lang="ja"]) .hero h1 { white-space: normal; font-size: min(12.4vw, 64px); letter-spacing: -0.02em; line-height: 1.15; }
-html:not([lang="ja"]) .hero h1 span { font-size: min(7vw, 36px); }
-html:not([lang="ja"]) .mix ul { white-space: normal; line-height: 1.5; font-size: min(4.6vw, 22px); }
-html:not([lang="ja"]) .mix li { margin-bottom: 6px; }
-html:not([lang="ja"]) .local h2 { writing-mode: horizontal-tb; order: 0; grid-column: 1 / 3; justify-self: start; }
-html:not([lang="ja"]) .day .lunch { font-size: min(6.4vw, 30px); }
-html:not([lang="ja"]) .fit .q { margin-left: 0; font-size: min(8vw, 40px); }
-/* 写真がまだない所 */
-.nophoto h1 { margin-bottom: 24px; }
-.day.nophoto { padding-top: 24px !important; }
-.local.nophoto .container { display: block; }
-.local.nophoto h2 { writing-mode: horizontal-tb; margin-bottom: 16px; }
-.mix .ph { aspect-ratio: 3 / 2; }
-.mix ul + .ph { aspect-ratio: 1; }
-.mix .b { aspect-ratio: 3 / 2; }
-.mix .b img { object-position: left top; }
-.local.nophoto h2 { justify-self: start; }
-html:not([lang="ja"]) .day li { grid-template-columns: 1fr; }
-html:not([lang="ja"]) .day li b { font-size: 15px; line-height: 1.6; }
-html:not([lang="ja"]) .day .lunch b { font-size: 15px; }
-html:not([lang="ja"]) .ttl { font-size: 28px; }
-/* 文字：子ども向けのUDデジタル教科書体。
-   1) Windowsに入っているもの 2) Adobe Fonts（契約して埋め込みコードを入れたら効く） 3) ない機器ではBIZ UDPゴシック */
-@font-face { font-family: 'Kids UD'; font-weight: 400; src: local('UD Digi Kyokasho NP-R'), local('UD デジタル 教科書体 NP-R'), local('UDDigiKyokashoNP-R'); }
-@font-face { font-family: 'Kids UD'; font-weight: 700; src: local('UD Digi Kyokasho NP-B'), local('UD デジタル 教科書体 NP-B'), local('UDDigiKyokashoNP-B'); }
-body.theme-schole, body.theme-schole *:not(svg):not(svg *) { font-family: 'Kids UD', uddigikyokasho-pro, 'BIZ UDPGothic', 'Hiragino Sans', sans-serif !important; }
-/* 教科書体に文字がない言語は、これまでどおり */
-html:is([lang="vi"], [lang="zh-Hans"], [lang="ko"]) body.theme-schole, html:is([lang="vi"], [lang="zh-Hans"], [lang="ko"]) body.theme-schole *:not(svg):not(svg *) { font-family: 'BIZ UDPGothic', 'Hiragino Sans', sans-serif !important; }
-/* 幅の狭いスマホで横にはみ出さないように */
-.insta-banner .instagram-media { min-width: 0 !important; width: 100% !important; }
-.trial .trial-form { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
-
-.mix { row-gap: 20px; }
-.mix ul { font-size: min(4.8vw, 25px); line-height: 1.9; }
-.mix .ph { align-self: start; }
-.mix .b { margin-top: 0; border: 0; }
-.mix > p { padding-top: 0; }
-section.youth { padding-top: 56px; }
-.youth .ph { margin-top: 0; }
-.concept .lead, .fit p, .day small, .local p { text-wrap: pretty; word-break: auto-phrase; }
-.fit .q { word-break: normal; }
+.who h2 { font-size: 20px; }
+.pic.r + .pic.l { margin-top: 64px; }
+.day li { grid-template-columns: 100px 1fr; }
+.hero .cat.mark { width: 148px; margin-bottom: 20px; } .hero .name b { font-size: 17px; line-height: 1.9; }
+.greet.l img { right: auto; left: 24px; width: 150px; }
+@media (max-width: 899px) and (max-height: 760px) { .hero .cat.mark { width: 112px; margin-bottom: 14px; } }
+@media (min-width: 900px) { .hero .cat.mark { width: 230px; margin-bottom: 28px; } .hero .name b { font-size: 20px; } .sp { display: none; } .greet.l img { left: 12vw; width: 200px; } }
+.greet { border-bottom: 2px solid var(--acc); } .trial-send .trial-line { background: var(--acc-d); } .trial-choice input { accent-color: var(--acc-d); }
+.trial-input:focus, .trial-select:focus, .trial-textarea:focus { border-bottom-color: var(--acc-d); }
+.sticky-cta .sticky-visit { background: var(--acc-d); }
+@media (max-width: 899px) { html:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) .hero .name { bottom: 76px; } html:not(:lang(ja)):not(:lang(zh)):not(:lang(ko)) .hero .name b { font-size: 15px; line-height: 1.6; } }
 </style>
 </head>
 <body class="theme-schole">
@@ -390,7 +200,7 @@ section.youth { padding-top: 56px; }
 <nav>
   <div class="nav-logo">
     <a href="index.html">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
     </a>
   </div>
   <ul class="nav-links">
@@ -412,175 +222,138 @@ section.youth { padding-top: 56px; }
 </nav>
 
 <!-- HERO -->
-<section class="hero nophoto" id="top">
-  <div class="container">
-    <img class="logo" src="assets/logo-manul-schole-trim.png" alt="まぬるすこれ" width="150">
-    <h1 data-i18n="tmheadline" data-ja="&lt;span&gt;公立、私立、そして&lt;/span&gt;市民立。" data-en="&lt;span&gt;Public. Private.&lt;/span&gt;And citizen-run."><span>公立、私立、そして</span>市民立。</h1>
-    <p class="sub" data-i18n="tshimin002" data-ja="知多半島の市民がつくる、&lt;br&gt;だれもが選べる小中高一貫の学校です。" data-en="A K–12 school created by the citizens of the Chita Peninsula,&lt;br&gt;open for every child to choose.">知多半島の市民がつくる、<br>だれもが選べる小中高一貫の学校です。</p>
-  </div>
-  
-  <div class="container">
-    <p class="facts" data-i18n="tma906809e" data-ja="大府市中央町。平日 10:00〜15:00。&lt;br&gt;入学金と授業料は無料です。" data-en="Chuo-cho, Obu City. Weekdays 10:00–15:00.&lt;br&gt;No enrollment fee, no tuition.">大府市中央町。平日 10:00〜15:00。<br>入学金と授業料は無料です。</p>
-    <div class="hero-actions">
-      <a href="#trial" class="btn-green" data-i18n="tm321cf0f3" data-ja="見学・体験を申し込む" data-en="Book a visit or trial day">見学・体験を申し込む</a>
-      <a href="#contact" class="btn-outline-white" data-i18n="t7afe8620" data-ja="うちの子に合うか、聞いてみる" data-en="Ask if it might suit your child">うちの子に合うか、聞いてみる</a>
-    </div>
-  </div>
+<section class="hero" id="top">
+  <h1 class="tate" data-i18n="w07ac777c" data-ja="公立、私立、<br>そして、市民立。" data-en="Public, private,<br>and citizen-founded.">公立、私立、<br>そして、市民立。</h1>
+  <img class="cat mark" src="assets/logo-manul-schole-trim.png" alt="まぬるすこれのロゴ">
+  <div class="ground"></div>
+  <p class="name"><b data-i18n="wf64000bd" data-ja="だれもが選べる、<br class=&quot;sp&quot;>小中高一貫の学校" data-en="A grade 1–12 school anyone can choose">だれもが選べる、<br class="sp">小中高一貫の学校</b></p>
 </section>
 
 <!-- CONCEPT -->
 <section class="concept" id="concept">
-  <div class="container">
-    <h2 class="ttl" data-i18n="tc71e02f8" data-ja="学校を、&lt;br&gt;自分たちでつくる。" data-en="Building school&lt;br&gt;on our own terms.">学校を、<br>自分たちでつくる。</h2>
-    <p class="lead" data-i18n="tm4fbbc534" data-ja="決まったカリキュラムはありません。今日なにをするかは、子どもが自分で考えて決めます。" data-en="There is no fixed curriculum. Children think for themselves and decide what to do today.">決まったカリキュラムはありません。今日なにをするかは、子どもが自分で考えて決めます。</p>
-    <p class="lead" data-i18n="tm9da5693c" data-ja="「できない」「みんなと違う」は、ダメなことではありません。" data-en="There is nothing wrong with &quot;I can&#x27;t do it&quot; or &quot;I&#x27;m different.&quot;">「できない」「みんなと違う」は、ダメなことではありません。</p>
+  <div class="in">
+    <h2 data-i18n="wf9a845cd" data-ja="学校を、<br>自分たちでつくる。" data-en="We make<br>our own school.">学校を、<br>自分たちでつくる。</h2>
+    <div>
+      <p data-i18n="w2d520432" data-ja="今日なにをするかは、子どもが自分で考えて決めます。大人はそばで見守り、必要なときに手伝います。" data-en="Children think and decide for themselves what to do today. Adults stay close and help when needed.">今日なにをするかは、子どもが自分で考えて決めます。大人はそばで見守り、必要なときに手伝います。</p>
+      <p data-i18n="w10ab99ca" data-ja="「できない」「みんなと違う」は、<br>ダメなことではありません。" data-en="There is nothing wrong<br>with &quot;I can't&quot; or &quot;I'm different.&quot;">「できない」「みんなと違う」は、<br>ダメなことではありません。</p>
+    </div>
   </div>
 </section>
 
-<!-- PHILOSOPHY -->
-
-
-<!-- TARGET -->
-
-
 <!-- PROGRAM -->
-<section class="program" id="program">
-  <div class="container">
-    <h2 class="ttl" data-i18n="tme9bd79f0" data-ja="時間割は、ありません。" data-en="There is no timetable.">時間割は、ありません。</h2>
-  </div>
-  <div class="mix">
+<section class="free" id="program">
+  <div class="in">
+    <h2 data-i18n="w1810cf13" data-ja="時間割は、<br>ありません。" data-en="There is<br>no timetable.">時間割は、<br>ありません。</h2>
     <ul>
       <li data-i18n="tm951adc18" data-ja="本を読む。" data-en="Read a book.">本を読む。</li><li data-i18n="tm58baea3d" data-ja="工作する。" data-en="Make something.">工作する。</li><li data-i18n="tm3750a94b" data-ja="友だちと話す。" data-en="Talk with friends.">友だちと話す。</li><li data-i18n="tm6146534a" data-ja="外に出かける。" data-en="Go outside.">外に出かける。</li><li data-i18n="tm6692f7aa" data-ja="ぼーっとする。" data-en="Do nothing.">ぼーっとする。</li>
     </ul>
-    <figure class="ph "><img src="images/schole/plush.jpg" alt="いすの上に積まれた、大きな魚のぬいぐるみ"></figure>
-    <figure class="ph b"><img src="images/schole/cards.jpg" alt="床に広げたカードゲームとお菓子"></figure>
-    <p data-i18n="tm14792849" data-ja="どう過ごすかは、子どもが選びます。大人はそばで見守り、必要なときに手伝います。" data-en="Children choose how to spend their time. Adults stay close by and help when needed.">どう過ごすかは、子どもが選びます。大人はそばで見守り、必要なときに手伝います。</p>
+    <figure class="pic r"><img src="images/schole/plush.jpg" alt="いすの上に積まれた、大きな魚のぬいぐるみ"></figure>
+    <figure class="pic l"><img src="images/schole/cards.jpg" alt="床に広げたカードゲームとお菓子"></figure>
   </div>
 </section>
 
 <!-- DAYFLOW -->
-<section class="day nophoto">
-  
-  <div class="container">
-    <h2 data-i18n="tmc4de5ca0" data-ja="まぬるすこれの1日" data-en="A Day at Manul Schole">まぬるすこれの1日</h2>
+<section class="day">
+  <div class="in">
+    <h2 data-i18n="wdd0a7317" data-ja="一日の流れ" data-en="The day">一日の流れ</h2>
     <ol>
       <li><b>10:15</b><div><span data-i18n="tdf75c9ef" data-ja="朝のミーティング" data-en="Morning Meeting">朝のミーティング</span><small data-i18n="tm9b0300a6" data-ja="うれしかったこと、楽しかったことを話す" data-en="Share what made us happy or was fun">うれしかったこと、楽しかったことを話す</small></div></li>
       <li><b data-i18n="tmbb3b79ba" data-ja="午前" data-en="Morning">午前</b><div><span data-i18n="te73bc5d8" data-ja="自由探究" data-en="Free Inquiry">自由探究</span><small data-i18n="tm1490b0bd" data-ja="それぞれの「やりたい」に取り組む" data-en="Each works on what they want to do">それぞれの「やりたい」に取り組む</small></div></li>
-      <li class="lunch"><b data-i18n="tmfe4a27c0" data-ja="昼" data-en="Midday">昼</b><div><span data-i18n="t0aef0be2" data-ja="昼ごはん作り" data-en="Lunch Project">昼ごはん作り</span><small data-i18n="tm0dcaaedd" data-ja="献立も、買い出しも、料理も自分たちで" data-en="We plan the menu, shop and cook ourselves">献立も、買い出しも、料理も自分たちで</small></div></li>
+      <li><b data-i18n="tmfe4a27c0" data-ja="昼" data-en="Midday">昼</b><div><span data-i18n="t0aef0be2" data-ja="昼ごはん作り" data-en="Lunch Project">昼ごはん作り</span><small data-i18n="tm0dcaaedd" data-ja="献立も、買い出しも、料理も自分たちで" data-en="We plan the menu, shop and cook ourselves">献立も、買い出しも、料理も自分たちで</small></div></li>
       <li><b data-i18n="tmb5cc30a8" data-ja="午後" data-en="Afternoon">午後</b><div><span data-i18n="t3ddd2d55" data-ja="午後の活動" data-en="Afternoon">午後の活動</span><small data-i18n="tm3b0c2908" data-ja="続きをする子も、ゆったり過ごす子も" data-en="Some carry on, some take it easy">続きをする子も、ゆったり過ごす子も</small></div></li>
       <li><b>15:00</b><div><span data-i18n="t2a2a5d50" data-ja="一日の振り返り" data-en="Daily Reflection">一日の振り返り</span></div></li>
-      <li><b data-i18n="tm2683521a" data-ja="〜18:00" data-en="–18:00">〜18:00</b><div><span data-i18n="t19c287ba" data-ja="学童タイム" data-en="After School">学童タイム</span><small data-i18n="tmdcfef4ef" data-ja="火・金のみ、希望者" data-en="Tue and Fri only, optional">火・金のみ、希望者</small></div></li>
+      <li><b data-i18n="w96358818" data-ja="18:00まで" data-en="Until 18:00">18:00まで</b><div><span data-i18n="t19c287ba" data-ja="学童タイム" data-en="After School">学童タイム</span><small data-i18n="tmdcfef4ef" data-ja="火・金のみ、希望者" data-en="Tue and Fri only, optional">火・金のみ、希望者</small></div></li>
     </ol>
-    
   </div>
 </section>
 
 <!-- LOCAL -->
-<section class="local nophoto">
-  <div class="container">
-    <h2 data-i18n="tm5922c428" data-ja="地域がまるごと&lt;br&gt;教室" data-en="The whole community&lt;br&gt;is our classroom">地域がまるごと<br>教室</h2>
-    
+<section class="local odd">
+  <div class="spectrum" role="presentation"></div>
+  <div class="in">
+    <h2 data-i18n="w46ea518c" data-ja="地域がまるごと、<br>教室。" data-en="The whole community<br>is our classroom.">地域がまるごと、<br>教室。</h2>
     <p data-i18n="tmdf718271" data-ja="農業、ものづくり、お店の仕事。知多半島で暮らす大人の、本物の仕事にふれながら学びます。" data-en="Farming, making things, running a shop. Children learn through the real work of adults living on the Chita Peninsula.">農業、ものづくり、お店の仕事。知多半島で暮らす大人の、本物の仕事にふれながら学びます。</p>
   </div>
 </section>
 
 <!-- WHO -->
 <section class="fit">
-  <div class="container">
-    <p class="q" data-i18n="tm7493a4bd" data-ja="「うちの子に&lt;br&gt;合うかな？」" data-en="&quot;Would it suit&lt;br&gt;my child?&quot;">「うちの子に<br>合うかな？」</p>
-    <p data-i18n="tm5a9cb250" data-ja="分からなくて、大丈夫。いっしょに確かめましょう。" data-en="It&#x27;s fine not to know. Let&#x27;s find out together.">分からなくて、大丈夫。いっしょに確かめましょう。</p>
-    <p data-i18n="tmc69d65f4" data-ja="「なんで？」「やってみたい！」が止まらない子も、自分のペースで進みたい子も、自分で決めたい子も通っています。" data-en="Children who can&#x27;t stop asking &quot;Why?&quot; and &quot;Can I try?&quot;, children who like their own pace, and children who want to decide for themselves all come here.">「なんで？」「やってみたい！」が止まらない子も、自分のペースで進みたい子も、自分で決めたい子も通っています。</p>
-    <p><strong data-i18n="tfbd4308d" data-ja="新小学一年生から入学できます。入学選抜はありません。" data-en="Enrollment from 1st grade. No entrance exam or screening.">新小学一年生から入学できます。入学選抜はありません。</strong></p>
+  <div class="greet l"><img src="images/manul/paws-look.jpg" alt="線に前足をかけるマヌルネコ"></div>
+  <div class="in">
+    <h2 data-i18n="w93b4aa8e" data-ja="「通いたい」と、<br>本人が決める。" data-en="&quot;I want to go here.&quot;<br>The child decides.">「通いたい」と、<br>本人が決める。</h2>
+    <div>
+      <p data-i18n="wf1b8b783" data-ja="入学選抜はありません。大切にしているのは、お子さん自身が「まぬるすこれに通いたい」と思っていることです。" data-en="There is no entrance selection. What matters is that your child wants to come to Manul Schole.">入学選抜はありません。大切にしているのは、お子さん自身が「まぬるすこれに通いたい」と思っていることです。</p>
+      <p data-i18n="wdab31371" data-ja="「なんで？」が止まらない子も、自分のペースで進みたい子も、自分で決めたい子も通っています。" data-en="Children who never stop asking &quot;why?&quot;, who like their own pace, who want to decide for themselves. They are all here.">「なんで？」が止まらない子も、自分のペースで進みたい子も、自分で決めたい子も通っています。</p>
+      <p data-i18n="w355c725e" data-ja="新小学一年生から入学できます。" data-en="Children can enroll from first grade.">新小学一年生から入学できます。</p>
+    </div>
   </div>
-  <img class="cat" src="images/schole/cat.png" alt="">
 </section>
 
 <!-- YOUTH -->
 <section class="youth">
-  
-  <div class="container">
-    <h2 class="ttl" data-i18n="tf2c117a2" data-ja="高等部" data-en="High School Program">高等部</h2>
-    <p class="flow"><span data-i18n="tb43484cf" data-ja="学ぶ" data-en="Learn">学ぶ</span><span data-i18n="t235f0f7e" data-ja="働く" data-en="Work">働く</span><span data-i18n="tad264e77" data-ja="創り出す" data-en="Create">創り出す</span></p>
-    <p class="lead" data-i18n="tm710b881e" data-ja="1年目は仕事の土台になる教養、2年目はビジネスの教養、3年目は自分の事業づくり。好きなことを仕事にしていく3年間です。" data-en="Year 1 covers the basics every job builds on, year 2 covers business, and in year 3 you build a business of your own. Three years of turning what you love into work.">1年目は仕事の土台になる教養、2年目はビジネスの教養、3年目は自分の事業づくり。好きなことを仕事にしていく3年間です。</p>
-    <p class="note" data-i18n="tma4507063" data-ja="おおむね16〜29歳。週2日（平日）、14:30〜18:00。" data-en="Roughly ages 16–29. Two weekdays a week, 14:30–18:00.">おおむね16〜29歳。週2日（平日）、14:30〜18:00。</p>
+  <div class="in">
+    <h2 data-i18n="w04d4be09" data-ja="高等部は、<br>好きなことを<br>仕事にする。" data-en="High school:<br>turn what you love<br>into your work.">高等部は、<br>好きなことを<br>仕事にする。</h2>
+    <div>
+      <p data-i18n="w4a9a5eab" data-ja="1年目は、仕事の土台になる教養。<br>2年目は、ビジネスの教養。<br>3年目は、自分の事業をつくります。" data-en="Year 1: the foundations of working life.<br>Year 2: the basics of business.<br>Year 3: build your own venture.">1年目は、仕事の土台になる教養。<br>2年目は、ビジネスの教養。<br>3年目は、自分の事業をつくります。</p>
+      <p data-i18n="w7fbf2284" data-ja="おおむね16〜29歳。平日のうち週2日、14:30〜18:00。" data-en="Roughly ages 16–29. Two weekdays a week, 14:30–18:00.">おおむね16〜29歳。平日のうち週2日、14:30〜18:00。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section class="money" id="fees">
+  <div class="in">
+    <h2 data-i18n="wd2dcef34" data-ja="入学金と授業料は、<br>ありません。" data-en="No enrollment fee.<br>No tuition.">入学金と授業料は、<br>ありません。</h2>
+    <div>
+      <dl class="rows fees">
+        <div><dt><span data-i18n="tmdbe02a18" data-ja="施設利用費" data-en="Facility fee">施設利用費</span><small data-i18n="tm61f65711" data-ja="水光熱費・家賃" data-en="Utilities and rent">水光熱費・家賃</small></dt><dd data-i18n="tmcede1815" data-ja="月 6,000円" data-en="¥6,000 / month">月 6,000円</dd></div>
+        <div><dt data-i18n="tme7a1aaac" data-ja="昼食" data-en="Lunch">昼食</dt><dd data-i18n="tm695a6624" data-ja="1食 300円" data-en="¥300 / meal">1食 300円</dd></div>
+        <div><dt data-i18n="tm14c29ff3" data-ja="保険料" data-en="Insurance">保険料</dt><dd data-i18n="tmbeaf544b" data-ja="年 800円" data-en="¥800 / year">年 800円</dd></div>
+        <div><dt data-i18n="tme38b739a" data-ja="遠足など" data-en="Outings, etc.">遠足など</dt><dd data-i18n="tm3dd97a89" data-ja="実費" data-en="At cost">実費</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <!-- PARENTS -->
 <section class="parents">
-  <div class="container">
-    <h2 class="ttl" data-i18n="tmeb51a7f0" data-ja="保護者の方へ" data-en="For Parents">保護者の方へ</h2>
-    <table class="fees">
-      <caption data-i18n="tm03050a78" data-ja="かかるお金" data-en="Costs">かかるお金</caption>
-      <tbody>
-      <tr><th scope="row"><span data-i18n="tm3eac0ead" data-ja="入学金・授業料" data-en="Enrollment and tuition">入学金・授業料</span></th><td data-i18n="tm53d4d50d" data-ja="0円" data-en="¥0">0円</td></tr>
-      <tr><th scope="row"><span data-i18n="tmdbe02a18" data-ja="施設利用費" data-en="Facility fee">施設利用費</span><small data-i18n="tm61f65711" data-ja="水光熱費・家賃" data-en="Utilities and rent">水光熱費・家賃</small></th><td data-i18n="tmcede1815" data-ja="月 6,000円" data-en="¥6,000 / month">月 6,000円</td></tr>
-      <tr><th scope="row"><span data-i18n="tme7a1aaac" data-ja="昼食" data-en="Lunch">昼食</span></th><td data-i18n="tm695a6624" data-ja="1食 300円" data-en="¥300 / meal">1食 300円</td></tr>
-      <tr><th scope="row"><span data-i18n="tm14c29ff3" data-ja="保険料" data-en="Insurance">保険料</span></th><td data-i18n="tmbeaf544b" data-ja="年 800円" data-en="¥800 / year">年 800円</td></tr>
-      <tr><th scope="row"><span data-i18n="tme38b739a" data-ja="遠足など" data-en="Outings, etc.">遠足など</span></th><td data-i18n="tm3dd97a89" data-ja="実費" data-en="At cost">実費</td></tr>
-      </tbody>
-    </table>
-    <div class="lines">
-      <div class="line"><h3 data-i18n="tme7a1aaac" data-ja="昼食" data-en="Lunch">昼食</h3><p data-i18n="tm7a909b29" data-ja="給食はありません。子どもたちが自分で作ります。" data-en="There are no school meals. The children cook for themselves.">給食はありません。子どもたちが自分で作ります。</p></div>
-      <div class="line"><h3 data-i18n="tmda369a6f" data-ja="時間・学童" data-en="Hours and after-school care">時間・学童</h3><p data-i18n="tm6aba66d8" data-ja="平日の10:00〜15:00。学童は火・金のみ、18:00まで。" data-en="Weekdays 10:00–15:00. After-school care on Tuesdays and Fridays only, until 18:00.">平日の10:00〜15:00。学童は火・金のみ、18:00まで。</p></div>
-      <div class="line"><h3 data-i18n="tm6d965ca8" data-ja="出席認定について" data-en="About attendance credit">出席認定について</h3><p data-i18n="tmf4762136" data-ja="不登校支援の場ではないので、在籍校の出席認定や学校復帰を目的としていません。&lt;br&gt;基本的に必要とは考えていませんが、ご希望のご家庭は、学校と連携して認定をもらうことも可能です。認定するかどうかは、在籍校の校長先生が決めます。" data-en="This is not a support program for school non-attendance, so attendance credit at the enrolled school or a return to it is not our aim.&lt;br&gt;We don&#x27;t think it is generally necessary, but if your family wishes, we can work with the school so that attendance may be recognized. The principal of the enrolled school makes the decision.">不登校支援の場ではないので、在籍校の出席認定や学校復帰を目的としていません。<br>基本的に必要とは考えていませんが、ご希望のご家庭は、学校と連携して認定をもらうことも可能です。認定するかどうかは、在籍校の校長先生が決めます。</p></div>
-      <div class="line"><h3 data-i18n="tmadf27a83" data-ja="通学・送迎" data-en="Getting here">通学・送迎</h3><p data-i18n="tmc30475cd" data-ja="JR大府駅から歩いて約10分。スクールバスや送迎はありません。" data-en="About a 10-minute walk from JR Obu Station. There is no school bus or pick-up service.">JR大府駅から歩いて約10分。スクールバスや送迎はありません。</p></div>
-    </div>
+  <div class="in">
+    <h2 data-i18n="w270ad9fd" data-ja="通うときのこと" data-en="Coming to school">通うときのこと</h2>
+    <dl class="rows">
+      <div><dt data-i18n="tmda369a6f" data-ja="時間・学童" data-en="Hours and after-school care">時間・学童</dt><dd data-i18n="tm6aba66d8" data-ja="平日の10:00〜15:00。学童は火・金のみ、18:00まで。" data-en="Weekdays 10:00–15:00. After-school care on Tuesdays and Fridays only, until 18:00.">平日の10:00〜15:00。学童は火・金のみ、18:00まで。</dd></div>
+      <div><dt data-i18n="tme7a1aaac" data-ja="昼食" data-en="Lunch">昼食</dt><dd data-i18n="tm7a909b29" data-ja="給食はありません。子どもたちが自分で作ります。" data-en="There are no school meals. The children cook for themselves.">給食はありません。子どもたちが自分で作ります。</dd></div>
+      <div><dt data-i18n="tmadf27a83" data-ja="通学・送迎" data-en="Getting here">通学・送迎</dt><dd data-i18n="tmc30475cd" data-ja="JR大府駅から歩いて約10分。スクールバスや送迎はありません。" data-en="About a 10-minute walk from JR Obu Station. There is no school bus or pick-up service.">JR大府駅から歩いて約10分。スクールバスや送迎はありません。</dd></div>
+      <div><dt data-i18n="tm6d965ca8" data-ja="出席認定について" data-en="About attendance credit">出席認定について</dt><dd data-i18n="tmf4762136" data-ja="不登校支援の場ではないので、在籍校の出席認定や学校復帰を目的としていません。<br>基本的に必要とは考えていませんが、ご希望のご家庭は、学校と連携して認定をもらうことも可能です。認定するかどうかは、在籍校の校長先生が決めます。" data-en="This is not a support program for school non-attendance, so attendance credit at the enrolled school or a return to it is not our aim.<br>We don't think it is generally necessary, but if your family wishes, we can work with the school so that attendance may be recognized. The principal of the enrolled school makes the decision.">不登校支援の場ではないので、在籍校の出席認定や学校復帰を目的としていません。<br>基本的に必要とは考えていませんが、ご希望のご家庭は、学校と連携して認定をもらうことも可能です。認定するかどうかは、在籍校の校長先生が決めます。</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- TEAM -->
-<section class="team">
-  <div class="container">
-    <h2 class="ttl" data-i18n="t154f45eb" data-ja="運営責任者" data-en="Director">運営責任者</h2>
-    <div class="person">
-      <img src="assets/team-marina.png" alt="土屋真理奈" width="132" height="174" loading="lazy">
-      <div><h3 data-i18n="tb9b3277b" data-ja="土屋 真理奈" data-en="Marina Tsuchiya">土屋 真理奈</h3><p data-i18n="ta097f0d6" data-ja="運営責任者。「自分の力で幸せに生きていける」教育の実現を目指し、まぬるすこれを設立。知多半島を拠点に活動。" data-en="Director. Founded Manul Schole to build education where children can live happily on their own terms.">運営責任者。「自分の力で幸せに生きていける」教育の実現を目指し、まぬるすこれを設立。知多半島を拠点に活動。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- INSTAGRAM -->
-<section class="insta-banner">
-  <div class="container">
-    <div class="reveal">
-      <h2>まぬるすこれの日常を覗いてみませんか？</h2>
-      <p>実際のまぬるすこれの様子はInstagramからご覧いただけます。<br>子どもたちの探究・昼ごはん作り・イベントの様子を発信中。</p>
-      <div style="max-width:540px;margin:28px auto;">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/manulschole/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:12px;  margin:0 auto; max-width:540px; min-width:326px; padding:0; width:100%;">
-          <div style="padding:16px;">
-            <a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener" style="color:#4FAD4A;text-decoration:none;font-family:'BIZ UDPGothic','Hiragino Sans','Yu Gothic',sans-serif;font-size:14px;">@manulschole をInstagramで見る →</a>
-          </div>
-        </blockquote>
-      </div>
-      <a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener" class="btn-insta">@manulschole をフォローする</a>
+<section class="who">
+  <div class="in">
+    <img src="images/marina-portrait.jpg" alt="あぐらをかいて笑う土屋真理奈">
+    <div>
+      <h2 data-i18n="tb9b3277b" data-ja="土屋 真理奈" data-en="Marina Tsuchiya">土屋 真理奈</h2>
+      <p data-i18n="w76fec9f9" data-ja="まぬるすこれ 運営責任者" data-en="Head of Manul Schole">まぬるすこれ 運営責任者</p>
+      <p data-i18n="w76622fa3" data-ja="自分の力で幸せに生きていける。そんな教育を実現するために、まぬるすこれをつくりました。" data-en="An education that lets you live happily by your own strength. I founded Manul Schole to make it real.">自分の力で幸せに生きていける。そんな教育を実現するために、まぬるすこれをつくりました。</p>
     </div>
   </div>
 </section>
 
 <!-- 見学・体験の申し込み -->
 <section class="trial" id="trial">
-  <div class="container">
-    <h2 class="section-title reveal" style="text-align:center;" data-ja="見学・体験の申し込み" data-en="Book a Visit or Trial Day">見学・体験の申し込み</h2>
-    <p class="section-lead reveal" style="text-align:center;margin:0 auto;font-size:14px;" data-ja="入力して「LINEで送る」を押し、公式アカウント「kimyo-na-manul奇妙なマヌル」に送ってください。日程はLINEでご相談しながら決めます。" data-en="Fill this in, tap “Send via LINE”, and send it to our official account “kimyo-na-manul”. We’ll settle the date with you on LINE.">入力して「LINEで送る」を押し、公式アカウント「kimyo-na-manul奇妙なマヌル」に送ってください。日程はLINEでご相談しながら決めます。</p>
-
-    <ol class="trial-steps reveal">
-      <li><div><b data-ja="LINEで日程を決める" data-en="Set a date on LINE">LINEで日程を決める</b><p data-ja="下のフォームから送ると、LINEで日にちをご相談します。" data-en="Send the form below and we’ll settle the date with you on LINE.">下のフォームから送ると、LINEで日にちをご相談します。</p></div></li>
-      <li><div><b data-ja="見学・体験に来る" data-en="Come and see">見学・体験に来る</b><p data-ja="見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。" data-en="A visit takes about 2 hours; a trial day runs 10:00–15:00. Both are free.">見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。</p></div></li>
-      <li><div><b data-ja="親子で考える" data-en="Think it over together">親子で考える</b><p data-ja="入学するかどうかは、そのあとゆっくり決めてください。" data-en="Take your time deciding about enrollment afterwards.">入学するかどうかは、そのあとゆっくり決めてください。</p></div></li>
-    </ol>
-
-    <div class="trial-faq reveal">
-      <h3 data-ja="申し込みの前に、よくある質問" data-en="Common questions before you book">申し込みの前に、よくある質問</h3>
-      <details><summary><span data-ja="費用はいくらかかりますか？" data-en="How much does it cost?">費用はいくらかかりますか？</span></summary><p data-ja="入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。" data-en="There is no enrollment fee or tuition. The facility fee is ¥6,000 a month, lunch is ¥300 per meal, and insurance is ¥800 a year. Outings are charged at cost.">入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。</p></details>
-      <details><summary><span data-ja="どうして無料なのですか？" data-en="Why is it free?">どうして無料なのですか？</span></summary><p data-ja="地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。" data-en="Because local volunteers and donations support us. We want every child to be able to choose this school, whatever their family’s income.">地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。</p></details>
-      <details><summary><span data-ja="勉強はどうしていますか？" data-en="What about studying?">勉強はどうしていますか？</span></summary><p data-i18n="te7a58887" data-ja="教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。" data-en="No textbooks. No tests. No fixed schedule.<br>Children decide what to learn and how to spend their day.">教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。</p><p data-ja="昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。" data-en="They also learn through daily life, such as working out the money when shopping for lunch.">昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。</p></details>
-      <details><summary><span data-ja="地元の小・中学校の籍はどうなりますか？" data-en="What happens to our local school enrollment?">地元の小・中学校の籍はどうなりますか？</span></summary><p data-ja="小・中学校の籍は、地元の学校に置いたまま通います。" data-en="Elementary and junior high students stay enrolled at their local school while attending here.">小・中学校の籍は、地元の学校に置いたまま通います。</p></details>
-      <details><summary><span data-ja="見学のときの持ち物は？" data-en="What should we bring?">見学のときの持ち物は？</span></summary><p data-ja="日程を決めるときに、LINEでお伝えします。" data-en="We’ll let you know on LINE when we set the date.">日程を決めるときに、LINEでお伝えします。</p></details>
-      <details><summary><span data-ja="見学したら、入学しないといけませんか？" data-en="Do we have to enroll if we visit?">見学したら、入学しないといけませんか？</span></summary><p data-ja="いいえ。見学だけでも大丈夫です。" data-en="No. You are welcome to just visit.">いいえ。見学だけでも大丈夫です。</p></details>
+  <div class="greet"><img src="images/manul/paw-wave.jpg" alt="手をふるマヌルネコ"></div>
+  <div class="in">
+    <div>
+      <h2 data-i18n="w0234b922" data-ja="見に来てください。" data-en="Come and see.">見に来てください。</h2>
+      <ol class="steps">
+        <li><b data-i18n="wf8d4f7da" data-ja="LINEで日にちを決める" data-en="Set a date on LINE">LINEで日にちを決める</b><p data-i18n="web01424a" data-ja="下の欄から送ると、LINEで日にちをご相談します。" data-en="Send the form below and we will arrange a date with you on LINE.">下の欄から送ると、LINEで日にちをご相談します。</p></li>
+        <li><b data-i18n="w3f5017f1" data-ja="見学・体験に来る" data-en="Come for a visit or trial day">見学・体験に来る</b><p data-i18n="wf0af5d20" data-ja="見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。" data-en="A visit takes about 2 hours; a trial day runs 10:00–15:00. Both are free.">見学は2時間程度、1日体験は10:00〜15:00。どちらも無料です。</p></li>
+        <li><b data-i18n="w33e999d9" data-ja="親子で考える" data-en="Think it over as a family">親子で考える</b><p data-i18n="we00ac68a" data-ja="入学するかどうかは、そのあとゆっくり決めてください。" data-en="Take your time afterward to decide whether to enroll.">入学するかどうかは、そのあとゆっくり決めてください。</p></li>
+      </ol>
+      <div class="faq"><h3 data-i18n="w6adf0d17" data-ja="よくある質問" data-en="Common questions">よくある質問</h3><details><summary><span data-ja="費用はいくらかかりますか？" data-en="How much does it cost?">費用はいくらかかりますか？</span></summary><p data-ja="入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。" data-en="There is no enrollment fee or tuition. The facility fee is ¥6,000 a month, lunch is ¥300 per meal, and insurance is ¥800 a year. Outings are charged at cost.">入学金と授業料は無料です。施設利用費が月6,000円、昼食が1食300円、保険料が年800円かかります。遠足などは実費です。</p></details><details><summary><span data-ja="どうして無料なのですか？" data-en="Why is it free?">どうして無料なのですか？</span></summary><p data-ja="地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。" data-en="Because local volunteers and donations support us. We want every child to be able to choose this school, whatever their family’s income.">地域のボランティアと寄付で支えているからです。家の収入に関係なく、どの子も選べる学校にしたいと考えています。</p></details><details><summary><span data-ja="勉強はどうしていますか？" data-en="What about studying?">勉強はどうしていますか？</span></summary><p data-i18n="te7a58887" data-ja="教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。" data-en="No textbooks. No tests. No fixed schedule.<br>Children decide what to learn and how to spend their day.">教科書どおりの授業はありません。テストも、時間割もありません。<br>子ども自身が「何を学ぶか」「どう過ごすか」を決める学校です。</p><p data-ja="昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。" data-en="They also learn through daily life, such as working out the money when shopping for lunch.">昼ごはんの買い物でお金を計算するなど、暮らしの中でも学びます。</p></details><details><summary><span data-ja="地元の小・中学校の籍はどうなりますか？" data-en="What happens to our local school enrollment?">地元の小・中学校の籍はどうなりますか？</span></summary><p data-ja="小・中学校の籍は、地元の学校に置いたまま通います。" data-en="Elementary and junior high students stay enrolled at their local school while attending here.">小・中学校の籍は、地元の学校に置いたまま通います。</p></details><details><summary><span data-ja="見学のときの持ち物は？" data-en="What should we bring?">見学のときの持ち物は？</span></summary><p data-ja="日程を決めるときに、LINEでお伝えします。" data-en="We’ll let you know on LINE when we set the date.">日程を決めるときに、LINEでお伝えします。</p></details><details><summary><span data-ja="見学したら、入学しないといけませんか？" data-en="Do we have to enroll if we visit?">見学したら、入学しないといけませんか？</span></summary><p data-ja="いいえ。見学だけでも大丈夫です。" data-en="No. You are welcome to just visit.">いいえ。見学だけでも大丈夫です。</p></details></div>
     </div>
-
-    <form class="trial-form reveal" id="trial-form" novalidate>
+    <form class="trial-form" id="trial-form" novalidate>
       <div class="trial-field">
         <span class="trial-label" data-ja="申し込みの種類" data-en="Type">申し込みの種類</span>
         <div class="trial-choices" role="radiogroup">
@@ -655,49 +428,18 @@ section.youth { padding-top: 56px; }
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="reveal">
-        <h2 class="section-title">まず、聞いてみて<br>ください。</h2>
-        <p class="section-lead" ><strong>「うちの子に合うか分からない」——それで大丈夫です。</strong>合うかどうかを、一緒に確かめる場です。見学・体験参加は随時受け付けています。決めてから来る必要はありません。まだ迷っている段階のご質問も、遠慮なくどうぞ。</p>
-        <p class="section-lead" style="">なお、入学選抜はありません。大切にしているのは、お子さん自身が「まぬるすこれに通いたい」と思っていること。自分で選んで来る——それが、まぬるすこれでの学びの第一歩です。入学は基本的に新小学一年生からです。</p>
-        <div class="contact-info">
-          <div class="contact-row">
-            <div class="contact-label">所在地</div>
-            <div class="contact-value">愛知県大府市中央町６丁目25番地<br>セントロ大府201号<br>（大府市民間教育センター「りんごの樹」内）</div>
-          </div>
-          <div class="contact-row">
-            <div class="contact-label">時間</div>
-            <div class="contact-value">小中学生：10:00〜15:00（学童は火・金のみ18:00まで）<br>高等部：14:30〜18:00（週2日）<br>平日毎日開講</div>
-          </div>
-          <div class="contact-row">
-            <div class="contact-label">対象</div>
-            <div class="contact-value">基本的に新小学一年生から</div>
-          </div>
-          <div class="contact-row">
-            <div class="contact-label">見学</div>
-            <div class="contact-value">随時受付中（予約制）</div>
-          </div>
-          <div class="contact-row">
-            <div class="contact-label">SNS</div>
-            <div class="contact-value"><a href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener" style="color:var(--green);text-decoration:none;">@manulschole（Instagram）</a></div>
-          </div>
-        </div>
-      </div>
-      <div class="line-cta-box reveal">
-        <h3>まずは公式LINEで</h3>
-        <p>「ちょっと聞いてみたい」だけで大丈夫。<br>ご質問ひとつからでも、お気軽にどうぞ。</p>
-        <a href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" class="btn-line">LINEで聞いてみる →</a>
-        <div class="line-qr">
-          <img src="images/line-qr.png" alt="公式LINE QRコード" style="width:140px;display:block;">
-        </div>
-        <p class="note">QRコードを読み取って友だち追加できます</p>
-        <div class="line-alt">
-          <span>LINEを使っていない方は</span>
-          <a href="https://forms.gle/XX6R44rc3ZZ9Weof9" target="_blank" rel="noopener">お問い合わせフォームからどうぞ →</a>
-        </div>
-      </div>
+  <div class="in">
+    <div>
+      <h2 data-i18n="wffef4d7d" data-ja="聞くだけでも、<br>かまいません。" data-en="Just asking<br>is fine.">聞くだけでも、<br>かまいません。</h2>
+      <p data-i18n="w07b0eb6e" data-ja="まだ迷っている段階のご質問も、そのまま送ってください。" data-en="Still undecided? Send your question as it is.">まだ迷っている段階のご質問も、そのまま送ってください。</p>
+      <p><a class="go" href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="w661db36b" data-ja="LINEで聞く" data-en="Ask on LINE">LINEで聞く</a></p>
+      <p><a class="go" href="https://forms.gle/XX6R44rc3ZZ9Weof9" target="_blank" rel="noopener" data-i18n="w1a0719b2" data-ja="お問い合わせフォーム" data-en="Contact form">お問い合わせフォーム</a></p>
+      <p><a class="go" href="https://www.instagram.com/manulschole/" target="_blank" rel="noopener" data-i18n="w74a685e6" data-ja="Instagramで日常を見る" data-en="See our days on Instagram">Instagramで日常を見る</a></p>
     </div>
+    <dl class="rows">
+      <div><dt data-i18n="w8a261317" data-ja="場所" data-en="Location">場所</dt><dd data-i18n="wb5b669a8" data-ja="愛知県大府市中央町6丁目25番地<br>セントロ大府201号<br>大府市民間教育センター「りんごの樹」内" data-en="Centro Obu 201, 6-25 Chuo-cho,<br>Obu City, Aichi, Japan<br>Inside the &quot;Ringo no Ki&quot; private education center">愛知県大府市中央町6丁目25番地<br>セントロ大府201号<br>大府市民間教育センター「りんごの樹」内</dd></div>
+      <div><dt data-i18n="w29a7eb86" data-ja="見学" data-en="Visits">見学</dt><dd data-i18n="wd3df216d" data-ja="随時受付中（予約制）" data-en="Any time, by appointment">随時受付中（予約制）</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -705,7 +447,7 @@ section.youth { padding-top: 56px; }
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">
-      <img src="assets/logo-kmanul.png" alt="kimyo-na-manul">
+      <img src="assets/logo-kmanul-trim.png" alt="kimyo-na-manul">
       <div class="footer-tagline" data-i18n="t47368d39" data-ja="ありのままを起点に、自由な時間の中で探究する。<br>愛知県・知多半島から、教育の未来を拓く。" data-en="Beginning from your authentic self, exploring in free time.<br>Opening the future of education from the Chita Peninsula.">ありのままを起点に、自由な時間の中で探究する。<br>愛知県・知多半島から、教育の未来を拓く。</div>
     </div>
     <div>
@@ -750,8 +492,8 @@ reveals.forEach(el => observer.observe(el));
 </script>
 <!-- スマホの画面の下にいつも出す申し込みボタン -->
 <div class="sticky-cta" id="sticky-cta">
-  <a class="sticky-visit" href="#trial-form" data-ja="見学を申し込む" data-en="Book a visit">見学を申し込む</a>
-  <a class="sticky-line" href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-ja="LINEで聞く" data-en="Ask on LINE">LINEで聞く</a>
+  <a class="sticky-visit" href="#trial-form" data-i18n="wd3091bb9" data-ja="見学を申し込む" data-en="Book a visit">見学を申し込む</a>
+  <a class="sticky-line" href="https://line.me/R/ti/p/%40597rhvgp" target="_blank" rel="noopener" data-i18n="w661db36b" data-ja="LINEで聞く" data-en="Ask on LINE">LINEで聞く</a>
 </div>
 <script>
 // 申し込み欄と連絡先が見えている間は、入力のじゃまになるので隠す
@@ -786,7 +528,6 @@ reveals.forEach(el => observer.observe(el));
   });
 })();
 </script>
-<script async src="//www.instagram.com/embed.js"></script>
 <script src="assets/main.js?v=2"></script>
 <script src="assets/line-form.js?v=3"></script>
 <script>
